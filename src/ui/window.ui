@@ -272,10 +272,10 @@
                         <property name="child">
                           <object class="AdwClamp">
                             <property name="maximum-size">600</property>
-                            <property name="margin-top">48</property>
+                            <property name="margin-top">32</property>
                             <property name="margin-bottom">32</property>
-                            <property name="margin-start">24</property>
-                            <property name="margin-end">24</property>
+                            <property name="margin-start">16</property>
+                            <property name="margin-end">16</property>
                             <property name="valign">center</property>
                             <property name="child">
                               <object class="GtkBox">
@@ -286,7 +286,7 @@
                                   <object class="GtkImage" id="results_big_icon">
                                     <property name="icon-name">input-gaming-symbolic</property>
                                     <property name="halign">center</property>
-                                    <property name="margin-bottom">36</property>
+                                    <property name="margin-bottom">12</property>
                                     <style>
                                       <class name="dim-label"/>
                                       <class name="large-game-mode-icon"/>
@@ -297,18 +297,16 @@
                                   <object class="AdwWrapBox">
                                     <property name="halign">center</property>
                                     <property name="align">0.5</property>
-                                    <property name="child-spacing">32</property>
-                                    <property name="line-spacing">32</property>
-                                    <property name="margin-bottom">12</property>
+                                    <property name="child-spacing">28</property>
+                                    <property name="line-spacing">24</property>
+                                    <property name="margin-bottom">6</property>
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
-                                        <property name="spacing">0</property>
-                                        <property name="halign">center</property>
                                         <child>
                                           <object class="GtkLabel" id="results_value_correct">
                                             <property name="label">0</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style>
                                               <class name="title-1"/>
                                               <class name="numeric"/>
@@ -319,7 +317,7 @@
                                         <child>
                                           <object class="GtkLabel">
                                             <property name="label" translatable="yes">Correct</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -329,12 +327,10 @@
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
-                                        <property name="spacing">0</property>
-                                        <property name="halign">center</property>
                                         <child>
                                           <object class="GtkLabel" id="results_value_wrong">
                                             <property name="label">0</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style>
                                               <class name="title-1"/>
                                               <class name="numeric"/>
@@ -345,7 +341,7 @@
                                         <child>
                                           <object class="GtkLabel">
                                             <property name="label" translatable="yes">Wrong</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -355,12 +351,10 @@
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
-                                        <property name="spacing">0</property>
-                                        <property name="halign">center</property>
                                         <child>
                                           <object class="GtkLabel" id="results_value_accuracy">
                                             <property name="label">—</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style>
                                               <class name="title-1"/>
                                               <class name="numeric"/>
@@ -371,7 +365,7 @@
                                         <child>
                                           <object class="GtkLabel">
                                             <property name="label" translatable="yes">Accuracy (%)</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -381,12 +375,10 @@
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
-                                        <property name="spacing">0</property>
-                                        <property name="halign">center</property>
                                         <child>
                                           <object class="GtkLabel" id="results_value_time">
                                             <property name="label">0:00</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style>
                                               <class name="title-1"/>
                                               <class name="numeric"/>
@@ -411,14 +403,14 @@
                                   <object class="AdwWrapBox">
                                     <property name="halign">center</property>
                                     <property name="align">0.5</property>
-                                    <property name="child-spacing">32</property>
+                                    <property name="child-spacing">24</property>
                                     <property name="line-spacing">12</property>
 
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <property name="halign">center</property>
+                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_mode">
                                             <property name="icon-name">input-gaming-symbolic</property>
@@ -441,7 +433,7 @@
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <property name="halign">center</property>
+                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_extra">
                                             <property name="icon-name">info-outline-symbolic</property>
@@ -464,7 +456,7 @@
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <property name="halign">center</property>
+                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_difficulty">
                                             <property name="icon-name">tree-circle-symbolic"</property>
@@ -482,23 +474,21 @@
                                         </child>
                                       </object>
                                     </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkButton" id="task_stats_button">
+                                    <property name="tooltip-text" translatable="yes">Statistics on Tasks</property>
+                                    <property name="halign">center</property>
+                                    <!-- <property name="margin-top">6</property> -->
+                                    <style>
+                                      <class name="flat"/>
+                                      <class name="dim-label"/>
+                                    </style>
                                     <child>
-                                      <object class="GtkBox">
-                                        <property name="orientation">horizontal</property>
-                                        <property name="spacing">8</property>
-                                        <property name="halign">center</property>
-                                        <child>
-                                          <object class="GtkButton" id="task_stats_button">
-                                            <property name="icon-name">analyze-symbolic</property>
-                                            <property name="tooltip-text" translatable="yes">Statistics on Tasks</property>
-                                            <property name="valign">center</property>
-                                            <style>
-                                              <class name="flat"/>
-                                              <class name="circular"/>
-                                              <class name="dim-label"/>
-                                            </style>
-                                          </object>
-                                        </child>
+                                      <object class="AdwButtonContent">
+                                        <property name="icon-name">analyze-symbolic</property>
+                                        <property name="label" translatable="yes">Task Details</property>
                                       </object>
                                     </child>
                                   </object>

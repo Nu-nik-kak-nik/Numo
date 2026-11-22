@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: numo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 19:38+0700\n"
-"PO-Revision-Date: 2026-11-22 19:56+0700\n"
+"POT-Creation-Date: 2026-11-22 21:42+0700\n"
+"PO-Revision-Date: 2026-11-22 21:59+0700\n"
 "Last-Translator: Nu_nik_kak_nik <\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -541,7 +541,7 @@ msgstr "Пользовательский"
 
 #: src/ui/settings.ui:35
 msgid "Record Task Details"
-msgstr "Запись сведений о задаче"
+msgstr "Запись сведений о задачах"
 
 #: src/ui/settings.ui:36
 msgid "Review each task's answer after the session"
@@ -587,7 +587,7 @@ msgstr "Режим «На количество»"
 msgid "Number of tasks"
 msgstr "Количество задач"
 
-#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:541
+#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:527
 msgid "Statistics"
 msgstr "Статистика"
 
@@ -841,7 +841,7 @@ msgstr "Нет правильных ответов"
 
 #: src/ui/task_dialog.py:110
 msgid "You answered every task incorrectly."
-msgstr "Вы ни разу не дали правильный ответ."
+msgstr "Вы ответили на все задания неправильно."
 
 #: src/ui/task_dialog.py:114
 msgid "No Wrong Answers"
@@ -978,19 +978,23 @@ msgstr "Точность (%)"
 msgid "Time"
 msgstr "Время"
 
-#: src/ui/window.ui:506
+#: src/ui/window.ui:489
 msgid "Statistics on Tasks"
 msgstr "Статистика по задачам"
 
-#: src/ui/window.ui:537
+#: src/ui/window.ui:499
+msgid "Task Details"
+msgstr "Детали задач"
+
+#: src/ui/window.ui:523
 msgid "Preferences"
 msgstr "Настройки"
 
-#: src/ui/window.ui:545
+#: src/ui/window.ui:531
 msgid "About Numo"
 msgstr "О Numo"
 
-#: src/ui/window.ui:549
+#: src/ui/window.ui:535
 msgid "Keyboard Shortcuts"
 msgstr "Сочетания клавиш"
 

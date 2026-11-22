@@ -11,7 +11,6 @@
     <file preprocess="xml-stripblanks">ui/task_dialog.ui</file>
 
     <file preprocess="xml-stripblanks">icons/symbolic/apps/alarm-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/symbolic/apps/dialog-error-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/document-open-recent-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/emblem-important-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/hourglass-symbolic.svg</file>
