@@ -28,6 +28,8 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
     def __init__(self, records: list[TaskRecord] | None = None, **kwargs):
         super().__init__(**kwargs)
         self._records = records or []
+        self._correct_count = sum(1 for record in self._records if record.is_correct)
+        self._wrong_count = len(self._records) - self._correct_count
 
         if len(self._records) >= MAX_TASK_RECORDS:
             self.show_toast(_("Record limit reached"))
@@ -42,7 +44,11 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
 
-    def _populate_list(self):
+    def _update_empty_message(self, title: str, description: str) -> None:
+        self.empty_page.set_title(title)
+        self.empty_page.set_description(description)
+
+    def _populate_list(self) -> None:
         for record in self._records[:MAX_TASK_RECORDS]:
             self.tasks_list.append(self._create_row(record))
 
@@ -78,9 +84,34 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
             return self.correct_toggle.get_active()
         return self.wrong_toggle.get_active()
 
-    def _on_filter_changed(self, *_):
+    def _on_filter_changed(self, *args) -> None:
         self.tasks_list.invalidate_filter()
-        if not self.correct_toggle.get_active() and not self.wrong_toggle.get_active():
+        correct_on = self.correct_toggle.get_active()
+        wrong_on = self.wrong_toggle.get_active()
+
+        if not correct_on and not wrong_on:
+            self._update_empty_message(
+                _("Nothing to Show"),
+                _("Select at least one filter to see your tasks.")
+            )
             self.content_stack.set_visible_child(self.empty_page)
-        else:
+            return None
+
+        show_correct = correct_on and self._correct_count > 0
+        show_wrong = wrong_on and self._wrong_count > 0
+
+        if show_correct or show_wrong:
             self.content_stack.set_visible_child(self.list_page)
+            return None
+
+        if correct_on:
+            self._update_empty_message(
+                _("No Correct Answers"),
+                _("You answered every task incorrectly.")
+            )
+        if wrong_on:
+            self._update_empty_message(
+                _("No Wrong Answers"),
+                _("You didn't make any mistakes.")
+            )
+        self.content_stack.set_visible_child(self.empty_page)

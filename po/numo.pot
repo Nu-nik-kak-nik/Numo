@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 23:16+0700\n"
+"POT-Creation-Date: 2026-11-22 19:38+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -543,7 +543,7 @@ msgstr ""
 msgid "Number of tasks"
 msgstr ""
 
-#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:529
+#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:541
 msgid "Statistics"
 msgstr ""
 
@@ -772,13 +772,37 @@ msgstr ""
 msgid "Delete all statistics"
 msgstr ""
 
-#: src/ui/task_dialog.py:33
+#: src/ui/task_dialog.py:35
 msgid "Record limit reached"
 msgstr ""
 
-#: src/ui/task_dialog.py:60
+#: src/ui/task_dialog.py:66
 #, python-format
 msgid "%(time_seconds)d s"
+msgstr ""
+
+#: src/ui/task_dialog.py:94 src/ui/task_dialog.ui:111
+msgid "Nothing to Show"
+msgstr ""
+
+#: src/ui/task_dialog.py:95 src/ui/task_dialog.ui:112
+msgid "Select at least one filter to see your tasks."
+msgstr ""
+
+#: src/ui/task_dialog.py:109
+msgid "No Correct Answers"
+msgstr ""
+
+#: src/ui/task_dialog.py:110
+msgid "You answered every task incorrectly."
+msgstr ""
+
+#: src/ui/task_dialog.py:114
+msgid "No Wrong Answers"
+msgstr ""
+
+#: src/ui/task_dialog.py:115
+msgid "You didn't make any mistakes."
 msgstr ""
 
 #: src/ui/task_dialog.ui:6
@@ -799,14 +823,6 @@ msgstr ""
 
 #: src/ui/task_dialog.ui:73 src/ui/window.ui:347
 msgid "Wrong"
-msgstr ""
-
-#: src/ui/task_dialog.ui:111
-msgid "Nothing to Show"
-msgstr ""
-
-#: src/ui/task_dialog.ui:112
-msgid "Select at least one filter to see your tasks."
 msgstr ""
 
 #: src/ui/window.py:191
@@ -914,19 +930,19 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: src/ui/window.ui:493
+#: src/ui/window.ui:506
 msgid "Statistics on Tasks"
 msgstr ""
 
-#: src/ui/window.ui:525
+#: src/ui/window.ui:537
 msgid "Preferences"
 msgstr ""
 
-#: src/ui/window.ui:533
+#: src/ui/window.ui:545
 msgid "About Numo"
 msgstr ""
 
-#: src/ui/window.ui:537
+#: src/ui/window.ui:549
 msgid "Keyboard Shortcuts"
 msgstr ""
 

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: numo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 23:16+0700\n"
-"PO-Revision-Date: 2026-11-20 23:33+0700\n"
+"POT-Creation-Date: 2026-11-22 19:38+0700\n"
+"PO-Revision-Date: 2026-11-22 19:56+0700\n"
 "Last-Translator: Nu_nik_kak_nik <\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -587,7 +587,7 @@ msgstr "Режим «На количество»"
 msgid "Number of tasks"
 msgstr "Количество задач"
 
-#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:529
+#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:541
 msgid "Statistics"
 msgstr "Статистика"
 
@@ -818,14 +818,38 @@ msgstr "Данные"
 msgid "Delete all statistics"
 msgstr "Удалить всю статистику"
 
-#: src/ui/task_dialog.py:33
+#: src/ui/task_dialog.py:35
 msgid "Record limit reached"
 msgstr "Достигнут лимит записей"
 
-#: src/ui/task_dialog.py:60
+#: src/ui/task_dialog.py:66
 #, python-format
 msgid "%(time_seconds)d s"
 msgstr "%(time_seconds)d с"
+
+#: src/ui/task_dialog.py:94 src/ui/task_dialog.ui:111
+msgid "Nothing to Show"
+msgstr "Нечего показывать"
+
+#: src/ui/task_dialog.py:95 src/ui/task_dialog.ui:112
+msgid "Select at least one filter to see your tasks."
+msgstr "Выберите хотя бы один критерий, для просмотра ваших задач."
+
+#: src/ui/task_dialog.py:109
+msgid "No Correct Answers"
+msgstr "Нет правильных ответов"
+
+#: src/ui/task_dialog.py:110
+msgid "You answered every task incorrectly."
+msgstr "Вы ни разу не дали правильный ответ."
+
+#: src/ui/task_dialog.py:114
+msgid "No Wrong Answers"
+msgstr "Нет неправильных ответов"
+
+#: src/ui/task_dialog.py:115
+msgid "You didn't make any mistakes."
+msgstr "Вы решили всё правильно."
 
 #: src/ui/task_dialog.ui:6
 msgid "Statistics on tasks"
@@ -845,15 +869,7 @@ msgstr "Показать неправильные ответы"
 
 #: src/ui/task_dialog.ui:73 src/ui/window.ui:347
 msgid "Wrong"
-msgstr "Неправильно"
-
-#: src/ui/task_dialog.ui:111
-msgid "Nothing to Show"
-msgstr "Нечего показывать"
-
-#: src/ui/task_dialog.ui:112
-msgid "Select at least one filter to see your tasks."
-msgstr "Выберите хотя бы один критерий, для просмотра ваших задач."
+msgstr "неверно"
 
 #: src/ui/window.py:191
 msgid "No active game"
@@ -962,19 +978,19 @@ msgstr "Точность (%)"
 msgid "Time"
 msgstr "Время"
 
-#: src/ui/window.ui:493
+#: src/ui/window.ui:506
 msgid "Statistics on Tasks"
 msgstr "Статистика по задачам"
 
-#: src/ui/window.ui:525
+#: src/ui/window.ui:537
 msgid "Preferences"
 msgstr "Настройки"
 
-#: src/ui/window.ui:533
+#: src/ui/window.ui:545
 msgid "About Numo"
 msgstr "О Numo"
 
-#: src/ui/window.ui:537
+#: src/ui/window.ui:549
 msgid "Keyboard Shortcuts"
 msgstr "Сочетания клавиш"
 
