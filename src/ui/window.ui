@@ -189,7 +189,7 @@
                                 <property name="halign">center</property>
                                 <child>
                                   <object class="GtkLabel" id="expression_label">
-                                    <property name="label">23 + 7 = ?</property>
+                                    <property name="label">7 + 8 = ?</property>
                                     <property name="halign">center</property>
                                     <property name="justify">center</property>
                                     <style><class name="expression"/></style>
