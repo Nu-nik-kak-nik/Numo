@@ -4,9 +4,8 @@
   <requires lib="Adw" version="1.0"/>
   <template class="NumoStatsWindow" parent="AdwDialog">
     <property name="title" translatable="yes">Statistics</property>
-    <property name="content-width">700</property>
-    <property name="content-height">750</property>
-
+    <property name="content-width">650</property>
+    <property name="content-height">910</property>
     <property name="child">
       <object class="AdwToastOverlay" id="toast_overlay">
         <property name="child">
@@ -14,10 +13,8 @@
             <child type="top">
               <object class="AdwHeaderBar"/>
             </child>
-
             <property name="content">
               <object class="AdwPreferencesPage">
-
                 <child>
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Overview</property>
@@ -165,6 +162,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Easy</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_survival_easy">
                                 <property name="label">—</property>
@@ -176,6 +174,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Medium</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_survival_medium">
                                 <property name="label">—</property>
@@ -187,6 +186,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Hard</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_survival_hard">
                                 <property name="label">—</property>
@@ -198,6 +198,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Custom</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_survival_custom">
                                 <property name="label">—</property>
@@ -221,6 +222,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Easy</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_timer_easy">
                                 <property name="label">—</property>
@@ -232,6 +234,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Medium</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_timer_medium">
                                 <property name="label">—</property>
@@ -243,6 +246,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Hard</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_timer_hard">
                                 <property name="label">—</property>
@@ -254,6 +258,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Custom</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_timer_custom">
                                 <property name="label">—</property>
@@ -277,6 +282,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Easy</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_bonus_easy">
                                 <property name="label">—</property>
@@ -288,6 +294,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Medium</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_bonus_medium">
                                 <property name="label">—</property>
@@ -299,6 +306,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Hard</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_bonus_hard">
                                 <property name="label">—</property>
@@ -310,6 +318,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Custom</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_bonus_custom">
                                 <property name="label">—</property>
@@ -333,6 +342,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Easy</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_tasks_easy">
                                 <property name="label">—</property>
@@ -344,6 +354,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Medium</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_tasks_medium">
                                 <property name="label">—</property>
@@ -355,6 +366,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Hard</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_tasks_hard">
                                 <property name="label">—</property>
@@ -366,6 +378,7 @@
                         <child>
                           <object class="AdwActionRow">
                             <property name="title" translatable="yes">Custom</property>
+                            <property name="title-lines">2</property>
                             <child type="suffix">
                               <object class="GtkLabel" id="best_tasks_custom">
                                 <property name="label">—</property>
@@ -417,10 +430,8 @@
                         <style><class name="destructive-action"/></style>
                       </object>
                     </child>
-
                   </object>
                 </child>
-
               </object>
             </property>
           </object>

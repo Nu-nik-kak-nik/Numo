@@ -13,12 +13,24 @@ BONUS_FADE_MS = 400
 MAX_LENGHT_ANSWER = 6
 MAX_TASK_RECORDS = 1000
 
+MAX_COUNTER_VALUE = 9999
+MAX_COUNTER_TEXT = "+9999"
+MAX_DURATION_LONG = "999:59"
+MAX_DURATION_SHORT = "99:59"
+MAX_DURATION_LONG_LENGTH = len(MAX_DURATION_LONG)
+MAX_DURATION_SHORT_LENGTH = len(MAX_DURATION_SHORT)
+MAX_ACCURACY_VALUE = 100.0
+MAX_ACCURACY_TEXT = "100"
+MAX_SUMMARY_LENGTH = 21
+
+
 MODE_LABELS = {
     GameMode.SURVIVAL: "Survival",
     GameMode.TIMER: "Timer",
     GameMode.TIMER_BONUS: "Timer + Bonus",
     GameMode.TASKS: "Task Count",
 }
+
 
 DIFF_LABELS = {
     Difficulty.EASY: "Easy",
@@ -27,11 +39,14 @@ DIFF_LABELS = {
     Difficulty.CUSTOM: "Custom"
 }
 
+
 def mode_label(mode: GameMode) -> str:
     return _(MODE_LABELS[mode])
 
+
 def diff_label(d: Difficulty) -> str:
     return _(DIFF_LABELS[d])
+
 
 MODE_ICONS = {
     GameMode.SURVIVAL: "input-gaming-symbolic",
@@ -40,12 +55,14 @@ MODE_ICONS = {
     GameMode.TASKS: "view-list-symbolic",
 }
 
+
 MODE_COLORS = {
     GameMode.SURVIVAL: "accent",
     GameMode.TIMER: "warning",
     GameMode.TIMER_BONUS: "success",
     GameMode.TASKS: "error",
 }
+
 
 DIFFICULTY_ICONS = {
     Difficulty.EASY: "leaves-symbolic",

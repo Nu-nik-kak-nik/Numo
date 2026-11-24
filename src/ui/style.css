@@ -15,6 +15,11 @@
   transition: background-color 180ms ease, color 180ms ease;
 }
 
+.expression.compact {
+  font-size: 1.35em;
+  padding: 4px 6px;
+}
+
 .expression.success {
   background-color: @success-tint;
 }

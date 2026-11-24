@@ -118,7 +118,7 @@ class GameSession:
             max_mistakes=self._options.max_mistakes
         )
 
-    def result_data(self) -> dict[str, int | float | list[int]]:
+    def result_data(self) -> dict[str, int | float | list[int] | str]:
         dict_data = {
             "mode" : self._mode,
             "difficulty" : self._difficulty,

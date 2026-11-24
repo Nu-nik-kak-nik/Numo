@@ -35,6 +35,10 @@ from numo.core.custom_errors import StatsError
 from numo.core.settings_manager import SettingsManager
 from numo.game.game_session import GameSession
 from numo.ui.task_dialog import NumoTasksStatsDialog
+from numo.utils.formatting import (
+    clamp_counter,
+    clamp_long_duration,
+)
 from numo.utils.stats_manager import StatsManager
 from numo.utils.task_recorder import TaskRecorder
 from numo.utils.toast_builder import ToastMixin
@@ -89,6 +93,8 @@ class NumoWindow(Adw.ApplicationWindow, ToastMixin):
 
     results_ok_button = Gtk.Template.Child()
 
+    compact_breakpoint = Gtk.Template.Child()
+
     def __init__(self, settings: SettingsManager,
                  stats_manager: StatsManager, **kwargs):
         super().__init__(**kwargs)
@@ -123,8 +129,17 @@ class NumoWindow(Adw.ApplicationWindow, ToastMixin):
         self._key_controller.connect("key-pressed", self._on_key_pressed)
         self.add_controller(self._key_controller)
 
+        self.compact_breakpoint.connect("apply", self._on_compact_apply)
+        self.compact_breakpoint.connect("unapply", self._on_compact_unapply)
+
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
+
+    def _on_compact_apply(self, *_args):
+        self.expression_label.add_css_class("compact")
+
+    def _on_compact_unapply(self, *_args):
+        self.expression_label.remove_css_class("compact")
 
     def _on_key_pressed(self, controller, keyval, keycode, state):
         page = self.nav_view.get_visible_page()
@@ -324,10 +339,10 @@ class NumoWindow(Adw.ApplicationWindow, ToastMixin):
         )
 
         self.results_big_icon.set_from_icon_name(MODE_ICONS[data["mode"]])
-        self.results_value_correct.set_label(str(data["correct"]))
-        self.results_value_wrong.set_label(str(data["wrong"]))
+        self.results_value_correct.set_label(clamp_counter(data["correct"]))
+        self.results_value_wrong.set_label(clamp_counter(data["wrong"]))
         self.results_value_accuracy.set_label(str(data["accuracy"]))
-        self.results_value_time.set_label(str(data["duration"]))
+        self.results_value_time.set_label(clamp_long_duration(data["duration"]))
         self.results_icon_mode.set_from_icon_name(MODE_ICONS[s.mode])
         self.results_label_mode.set_label(mode_label(s.mode))
         self.results_icon_difficulty.set_from_icon_name(DIFFICULTY_ICONS[data["difficulty"]])

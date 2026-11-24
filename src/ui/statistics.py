@@ -19,8 +19,16 @@ from numo.core.ui_constants import (
     MODE_COLORS,
     ACC_PERCENTAGE_SUCCESS,
     ACC_PERCENTAGE_WARNING,
+    MAX_SUMMARY_LENGTH,
 )
-from numo.utils.formatting import format_duration, format_duration_with_hours, format_timestamp
+from numo.utils.formatting import (
+    format_duration,
+    format_duration_with_hours,
+    format_timestamp,
+    clamp_counter,
+    clamp_duration,
+    clamp_accuracy,
+)
 from numo.utils.stats_manager import StatsManager
 from numo.utils.toast_builder import ToastMixin
 
@@ -195,6 +203,9 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
             subtitle=f"{mode_label(s.mode)} · {diff_label(s.difficulty)}",
         )
 
+        row.set_title_lines(2)
+        row.set_subtitle_lines(2)
+
         icon = Gtk.Image.new_from_icon_name(MODE_ICONS[s.mode])
         icon.add_css_class(MODE_COLORS[s.mode])
         row.add_prefix(icon)
@@ -212,10 +223,12 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         return self._format_session_summary(s)
 
     def _format_session_summary(self, s) -> str:
-        duration = format_duration(s.elapsed_sec)
-        if s.accuracy is None:
-            return f"0 · 0% · {duration}"
-        return f"{s.correct} · {s.accuracy}% · {duration}"
+        count = clamp_counter(s.correct)
+        acc = clamp_accuracy(s.accuracy) if s.accuracy is not None else "0"
+        prefix = f"{count} · {acc}% · "
+        budget = MAX_SUMMARY_LENGTH - len(prefix)
+        duration = clamp_duration(format_duration(s.elapsed_sec), budget)
+        return prefix + duration
 
     def _on_delete_activated(self, _row):
         dialog = Adw.AlertDialog(
