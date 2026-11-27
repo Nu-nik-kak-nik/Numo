@@ -210,11 +210,9 @@
                                         <property name="label">7 + 8 = ?</property>
                                         <property name="halign">center</property>
                                         <property name="justify">center</property>
-
                                         <property name="wrap">True</property>
                                         <property name="wrap-mode">word-char</property>
                                         <property name="width-chars">4</property>
-
                                         <style><class name="expression"/></style>
                                       </object>
                                     </child>
@@ -437,7 +435,6 @@
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_mode">
                                             <property name="icon-name">input-gaming-symbolic</property>
@@ -460,7 +457,6 @@
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_extra">
                                             <property name="icon-name">info-outline-symbolic</property>
@@ -483,7 +479,6 @@
                                       <object class="GtkBox">
                                         <property name="orientation">horizontal</property>
                                         <property name="spacing">8</property>
-                                        <!-- <property name="halign">center</property> -->
                                         <child>
                                           <object class="GtkImage" id="results_icon_difficulty">
                                             <property name="icon-name">tree-circle-symbolic"</property>
@@ -507,7 +502,6 @@
                                   <object class="GtkButton" id="task_stats_button">
                                     <property name="tooltip-text" translatable="yes">Statistics on Tasks</property>
                                     <property name="halign">center</property>
-                                    <!-- <property name="margin-top">6</property> -->
                                     <style>
                                       <class name="flat"/>
                                       <class name="dim-label"/>
@@ -516,6 +510,9 @@
                                       <object class="AdwButtonContent">
                                         <property name="icon-name">analyze-symbolic</property>
                                         <property name="label" translatable="yes">Task Details</property>
+                                        <style>
+                                          <class name="task-details-icon"/>
+                                        </style>
                                       </object>
                                     </child>
                                   </object>

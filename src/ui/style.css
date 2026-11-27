@@ -59,6 +59,10 @@ image.results-meta-icon {
   -gtk-icon-size: 1.2em;
 }
 
+buttoncontent.task-details-icon image {
+  -gtk-icon-size: 1.2em;
+}
+
 image.large-game-mode-icon {
   -gtk-icon-size: 5em;
 }

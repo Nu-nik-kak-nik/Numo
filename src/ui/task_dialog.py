@@ -9,6 +9,7 @@ from gi.repository import Adw, Gtk
 
 from numo.core.core_settings import RESOURCE_PATH_PREFIX, TaskRecord
 from numo.core.ui_constants import MAX_TASK_RECORDS
+from numo.utils.formatting import clamp_task_seconds
 from numo.utils.toast_builder import ToastMixin
 
 
@@ -63,7 +64,9 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
 
         suffix_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
         time_label = Gtk.Label(
-            label=_("%(time_seconds)d s") % {"time_seconds": record.time_seconds}
+            label=_("%(time_seconds)s s") % {
+                "time_seconds": clamp_task_seconds(record.time_seconds)
+            }
         )
         time_label.add_css_class("dimmed")
         time_label.add_css_class("caption")

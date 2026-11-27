@@ -3,12 +3,12 @@ from gettext import gettext as _
 from gi.repository import GLib
 from numo.core.ui_constants import (
     MAX_COUNTER_VALUE,
-    MAX_COUNTER_TEXT,
     MAX_ACCURACY_VALUE,
     MAX_ACCURACY_TEXT,
     MAX_DURATION_LONG_LENGTH,
     MAX_DURATION_LONG,
     MAX_DURATION_SHORT,
+    MAX_TASK_SECONDS,
 )
 
 
@@ -56,7 +56,7 @@ def date_with_seconds() -> str:
 
 def clamp_counter(value: int) -> str:
     if value > MAX_COUNTER_VALUE:
-        return MAX_COUNTER_TEXT
+        return f"+{MAX_COUNTER_VALUE}"
     return str(value)
 
 
@@ -78,3 +78,8 @@ def clamp_long_duration(time: str) -> str:
     if len(time) > MAX_DURATION_LONG_LENGTH:
         return f"+{MAX_DURATION_LONG}"
     return time
+
+def clamp_task_seconds(time: int) -> str:
+    if time > MAX_TASK_SECONDS:
+        return f"+{MAX_TASK_SECONDS}"
+    return str(time)
