@@ -48,8 +48,7 @@
                         </child>
                       </object>
                     </child>
-
-                                        <child>
+                    <child>
                       <object class="AdwActionRow">
                         <property name="title" translatable="yes">Tasks solved</property>
                         <child type="prefix">
@@ -69,7 +68,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwActionRow">
                         <property name="title" translatable="yes">Tasks failed</property>
@@ -90,7 +88,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwActionRow">
                         <property name="title" translatable="yes">Time played</property>
@@ -111,7 +108,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwActionRow">
                         <property name="title" translatable="yes">Avg solve time</property>
@@ -132,7 +128,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwActionRow">
                         <property name="title" translatable="yes">Overall accuracy</property>
@@ -154,11 +149,9 @@
                     </child>
                   </object>
                 </child>
-
                 <child>
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Best results</property>
-
                     <child>
                       <object class="AdwExpanderRow">
                         <property name="title" translatable="yes">Survival</property>
@@ -218,7 +211,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwExpanderRow">
                         <property name="title" translatable="yes">Timer</property>
@@ -278,7 +270,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwExpanderRow">
                         <property name="title" translatable="yes">Timer + Bonus</property>
@@ -338,7 +329,6 @@
                         </child>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwExpanderRow">
                         <property name="title" translatable="yes">Task Count</property>
@@ -400,7 +390,6 @@
                     </child>
                   </object>
                 </child>
-
                 <child>
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Recent sessions</property>
@@ -413,7 +402,6 @@
                     </child>
                   </object>
                 </child>
-
                 <child>
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Data</property>
@@ -424,14 +412,12 @@
                         <property name="start-icon-name">document-save-symbolic</property>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwButtonRow" id="import_stats_row">
                         <property name="title" translatable="yes">Import statistics</property>
                         <property name="start-icon-name">document-open-symbolic</property>
                       </object>
                     </child>
-
                     <child>
                       <object class="AdwButtonRow" id="delete_stats_row">
                         <property name="title" translatable="yes">Delete all statistics</property>

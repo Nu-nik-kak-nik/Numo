@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from enum import Enum
-
 from numo.core.custom_errors import InvalidRangeError, InvalidTupleOperationsError
 from numo.game.task import Operation
 from numo.utils.stats_migrations import migrate_v1_to_v2

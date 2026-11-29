@@ -9,6 +9,7 @@
     <file preprocess="xml-stripblanks">ui/shortcuts_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/error_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/task_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/session_dialog.ui</file>
 
     <file preprocess="xml-stripblanks">icons/symbolic/apps/alarm-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/document-open-recent-symbolic.svg</file>
@@ -28,5 +29,6 @@
     <file preprocess="xml-stripblanks">icons/symbolic/apps/analyze-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/system-search-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/symbolic/apps/cross-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/symbolic/apps/calendar-symbolic.svg</file>
   </gresource>
 </gresources>

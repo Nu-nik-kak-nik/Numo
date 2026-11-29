@@ -11,16 +11,16 @@ from gi.repository import Adw, Gtk, Gio, GLib
 from numo.core.core_settings import GameMode, Difficulty, RESOURCE_PATH_PREFIX
 from numo.core.stats_schema import Session
 from numo.core.custom_errors import StatsError
+from numo.ui.session_dialog import NumoSessionDetailsDialog
 from numo.core.settings_manager import SettingsManager
 from numo.core.ui_constants import (
+    MODE_ICONS,
+    MODE_COLORS,
+    MAX_SUMMARY_LENGTH,
     mode_label,
     diff_label,
     stats_error_message,
-    MODE_ICONS,
-    MODE_COLORS,
-    ACC_PERCENTAGE_SUCCESS,
-    ACC_PERCENTAGE_WARNING,
-    MAX_SUMMARY_LENGTH,
+    accuracy_color,
 )
 from numo.utils.formatting import (
     format_duration,
@@ -139,14 +139,7 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
             return
 
         self.accuracy_label.set_label(f"{accuracy}%")
-
-        if accuracy >= ACC_PERCENTAGE_SUCCESS:
-            color = "success"
-        elif accuracy >= ACC_PERCENTAGE_WARNING:
-            color = "warning"
-        else:
-            color = "error"
-
+        color = accuracy_color(accuracy)
         self.accuracy_label.add_css_class(color)
         self.accuracy_icon.add_css_class(color)
 
@@ -264,9 +257,9 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         return prefix + duration
 
     def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:
-        # dialog = SessionDetailsDialog(session=session)
-        # dialog.present(self)
-        print(f"Open session details from {session}")
+        dialog = NumoSessionDetailsDialog(session=session)
+        dialog.present(self)
+        # print(f"Open session details from {session}")
 
     def _on_delete_activated(self, _row: Adw.ActionRow) -> None:
         dialog = Adw.AlertDialog(

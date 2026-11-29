@@ -42,6 +42,7 @@ python_sources = {
     'ui/statistics.py',
     'ui/error_dialog.py',
     'ui/task_dialog.py',
+    'ui/session_dialog.py',
   ],
   'core' : [
     'core/__init__.py',
