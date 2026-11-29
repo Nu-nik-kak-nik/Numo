@@ -4,6 +4,8 @@
   <requires lib="Adw" version="1.0"/>
   <template class="NumoSettingsWindow" parent="AdwPreferencesDialog">
     <property name="title" translatable="yes">Settings</property>
+    <property name="width-request">360</property>
+    <property name="height-request">294</property>
     <child>
       <object class="AdwPreferencesPage">
         <child>

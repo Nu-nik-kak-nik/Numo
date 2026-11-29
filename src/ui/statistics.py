@@ -9,6 +9,7 @@ from gettext import gettext as _, ngettext
 from gi.repository import Adw, Gtk, Gio, GLib
 
 from numo.core.core_settings import GameMode, Difficulty, RESOURCE_PATH_PREFIX
+from numo.core.stats_schema import Session
 from numo.core.custom_errors import StatsError
 from numo.core.settings_manager import SettingsManager
 from numo.core.ui_constants import (
@@ -73,14 +74,16 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
     import_stats_row = Gtk.Template.Child()
     delete_stats_row = Gtk.Template.Child()
 
+    compact_breakpoint = Gtk.Template.Child()
+
 
     def __init__(self, stats_manager: StatsManager, settings: SettingsManager, **kwargs):
         super().__init__(**kwargs)
         self._stats = stats_manager
         self._settings = settings
+        self._recent_rows: list[tuple[Adw.ActionRow, Session]] = []
 
         self._connect_signals()
-
         self._populate()
 
     def _connect_signals(self) -> None:
@@ -88,8 +91,26 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         self.export_stats_row.connect("activated", self._on_export_activated)
         self.import_stats_row.connect("activated", self._on_import_activated)
 
+        self.compact_breakpoint.connect("apply", self._on_compact_mode)
+        self.compact_breakpoint.connect("unapply", self._on_wide_mode)
+
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
+
+    def _on_compact_mode(self, *args) -> None:
+        for row, session in self._recent_rows:
+            base = f"{mode_label(session.mode)} · {diff_label(session.difficulty)}"
+            summary = self._format_session_summary(session)
+            row.set_subtitle(f"{base}\n{summary}")
+            if hasattr(row, "_suffix_label"):
+                row._suffix_label.set_visible(False)
+
+    def _on_wide_mode(self, *args) -> None:
+        for row, session in self._recent_rows:
+            base = f"{mode_label(session.mode)} · {diff_label(session.difficulty)}"
+            row.set_subtitle(base)
+            if hasattr(row, "_suffix_label"):
+                row._suffix_label.set_visible(True)
 
     def _populate(self) -> None:
         self._populate_overview()
@@ -162,8 +183,12 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         )
 
     def _fill_best_group(
-        self, mode_best, easy_lbl,
-        medium_lbl, hard_lbl, custom_lbl
+        self,
+        mode_best: dict[Difficulty, Session | None],
+        easy_lbl: Gtk.Label,
+        medium_lbl: Gtk.Label,
+        hard_lbl: Gtk.Label,
+        custom_lbl: Gtk.Label,
     ) -> None:
         easy_lbl.set_label(self._format_best_session(mode_best[Difficulty.EASY]))
         medium_lbl.set_label(self._format_best_session(mode_best[Difficulty.MEDIUM]))
@@ -185,6 +210,7 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         for s in sessions:
             row = self._format_recent_sessions(s)
             self.recent_list.append(row)
+            self._recent_rows.append((row, s))
 
         if len(sessions) < limit:
             row = Adw.ActionRow(
@@ -197,12 +223,14 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
             )
             self.recent_list.append(row)
 
-    def _format_recent_sessions(self, s) -> Adw.ActionRow:
+    def _format_recent_sessions(self, s: Session) -> Adw.ActionRow:
+        subtitle_base = f"{mode_label(s.mode)} · {diff_label(s.difficulty)}"
+
         row = Adw.ActionRow(
             title=format_timestamp(s.dt),
-            subtitle=f"{mode_label(s.mode)} · {diff_label(s.difficulty)}",
+            subtitle=subtitle_base,
+            activatable=True,
         )
-
         row.set_title_lines(2)
         row.set_subtitle_lines(2)
 
@@ -210,19 +238,24 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         icon.add_css_class(MODE_COLORS[s.mode])
         row.add_prefix(icon)
 
-        row.add_suffix(Gtk.Label(
-            label=self._format_session_summary(s),
+        summary = self._format_session_summary(s)
+        suffix_label = Gtk.Label(
+            label=summary,
             css_classes=["dim-label", "numeric"],
-        ))
+        )
+        row.add_suffix(suffix_label)
+        row._suffix_label = suffix_label
+
+        row.connect("activated", self._on_row_activated, s)
 
         return row
 
-    def _format_best_session(self, s) -> str:
+    def _format_best_session(self, s: Session | None) -> str:
         if s is None:
             return "—"
         return self._format_session_summary(s)
 
-    def _format_session_summary(self, s) -> str:
+    def _format_session_summary(self, s: Session) -> str:
         count = clamp_counter(s.correct)
         acc = clamp_accuracy(s.accuracy) if s.accuracy is not None else "0"
         prefix = f"{count} · {acc}% · "
@@ -230,7 +263,12 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         duration = clamp_duration(format_duration(s.elapsed_sec), budget)
         return prefix + duration
 
-    def _on_delete_activated(self, _row):
+    def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:
+        # dialog = SessionDetailsDialog(session=session)
+        # dialog.present(self)
+        print(f"Open session details from {session}")
+
+    def _on_delete_activated(self, _row: Adw.ActionRow) -> None:
         dialog = Adw.AlertDialog(
             heading=_("Delete all statistics?"),
             body=_("This action cannot be undone."),
@@ -243,7 +281,7 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         dialog.connect("response", self._on_delete_response)
         dialog.present(self)
 
-    def _on_delete_response(self, _dialog, response):
+    def _on_delete_response(self, _dialog: Adw.AlertDialog, response: str) -> None:
         if response != "delete":
             return
 
@@ -254,14 +292,14 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
             return
         self._populate()
 
-    def _on_export_activated(self, _row):
+    def _on_export_activated(self, _row: Adw.ActionRow) -> None:
         dialog = self._create_json_file_dialog(
             title=_("Export statistics"),
             initial_name="stats.json",
         )
         dialog.save(self.get_root(), None, self._on_export_finish)
 
-    def _on_export_finish(self, dialog, result):
+    def _on_export_finish(self, dialog, result) -> None:
         file = self._finish_file_dialog(dialog.save_finish, result)
         if file is None:
             return
@@ -271,13 +309,13 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         except StatsError as e:
             self.show_stats_error(e)
 
-    def _on_import_activated(self, _row):
+    def _on_import_activated(self, _row: Adw.ActionRow) -> None:
         dialog = self._create_json_file_dialog(
             title=_("Import statistics"),
         )
         dialog.open(self.get_root(), None, self._on_import_finish)
 
-    def _on_import_finish(self, dialog, result):
+    def _on_import_finish(self, dialog, result) -> None:
         file = self._finish_file_dialog(dialog.open_finish, result)
         if file is None:
             return
@@ -290,7 +328,11 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         self._populate()
 
 
-    def _create_json_file_dialog(self, title, initial_name=None):
+    def _create_json_file_dialog(
+        self,
+        title: str,
+        initial_name: str | None = None,
+    ) -> Gtk.FileDialog:
         dialog = Gtk.FileDialog()
         dialog.set_title(title)
 
@@ -307,14 +349,14 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
         return dialog
 
     @staticmethod
-    def _finish_file_dialog(finish_func, result):
+    def _finish_file_dialog(finish_func, result) -> Gio.File | None:
         try:
             return finish_func(result)
         except GLib.Error:
             return None
 
     @staticmethod
-    def _create_json_filter():
+    def _create_json_filter() -> Gtk.FileFilter:
         file_filter = Gtk.FileFilter()
         file_filter.set_name(_("JSON files"))
         file_filter.add_mime_type("application/json")

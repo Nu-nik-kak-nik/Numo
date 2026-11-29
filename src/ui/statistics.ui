@@ -6,6 +6,15 @@
     <property name="title" translatable="yes">Statistics</property>
     <property name="content-width">650</property>
     <property name="content-height">910</property>
+    <property name="width-request">360</property>
+    <property name="height-request">294</property>
+
+    <child>
+      <object class="AdwBreakpoint" id="compact_breakpoint">
+        <condition>max-width: 400sp</condition>
+      </object>
+    </child>
+
     <property name="child">
       <object class="AdwToastOverlay" id="toast_overlay">
         <property name="child">

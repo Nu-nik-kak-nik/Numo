@@ -8,6 +8,19 @@
     <property name="default-height">650</property>
     <property name="width-request">360</property>
     <property name="height-request">294</property>
+    <child>
+      <object class="AdwBreakpoint" id="compact_breakpoint">
+        <condition>max-width: 450sp</condition>
+        <setter object="mode_survival" property="title-lines">2</setter>
+        <setter object="mode_survival" property="subtitle-lines">2</setter>
+        <setter object="mode_timer" property="title-lines">2</setter>
+        <setter object="mode_timer" property="subtitle-lines">2</setter>
+        <setter object="mode_timer_bonus" property="title-lines">2</setter>
+        <setter object="mode_timer_bonus" property="subtitle-lines">2</setter>
+        <setter object="mode_tasks" property="title-lines">2</setter>
+        <setter object="mode_tasks" property="subtitle-lines">2</setter>
+      </object>
+    </child>
     <property name="content">
       <object class="AdwToastOverlay" id="toast_overlay">
         <property name="child">
@@ -531,21 +544,6 @@
         </property>
       </object>
     </property>
-
-    <child>
-      <object class="AdwBreakpoint" id="compact_breakpoint">
-        <condition>max-width: 450sp</condition>
-        <setter object="mode_survival" property="title-lines">2</setter>
-        <setter object="mode_survival" property="subtitle-lines">2</setter>
-        <setter object="mode_timer" property="title-lines">2</setter>
-        <setter object="mode_timer" property="subtitle-lines">2</setter>
-        <setter object="mode_timer_bonus" property="title-lines">2</setter>
-        <setter object="mode_timer_bonus" property="subtitle-lines">2</setter>
-        <setter object="mode_tasks" property="title-lines">2</setter>
-        <setter object="mode_tasks" property="subtitle-lines">2</setter>
-      </object>
-    </child>
-
   </template>
 
   <menu id="primary_menu">

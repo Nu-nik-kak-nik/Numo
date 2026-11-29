@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: numo\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-22 21:42+0700\n"
-"PO-Revision-Date: 2026-11-22 21:59+0700\n"
+"PO-Revision-Date: 2026-11-27 18:43+0700\n"
 "Last-Translator: Nu_nik_kak_nik <\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -869,7 +869,7 @@ msgstr "Показать неправильные ответы"
 
 #: src/ui/task_dialog.ui:73 src/ui/window.ui:347
 msgid "Wrong"
-msgstr "неверно"
+msgstr "Неверно"
 
 #: src/ui/window.py:191
 msgid "No active game"

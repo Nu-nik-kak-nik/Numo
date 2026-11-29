@@ -135,10 +135,10 @@ class NumoWindow(Adw.ApplicationWindow, ToastMixin):
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
 
-    def _on_compact_apply(self, *_args):
+    def _on_compact_apply(self, *args):
         self.expression_label.add_css_class("compact")
 
-    def _on_compact_unapply(self, *_args):
+    def _on_compact_unapply(self, *args):
         self.expression_label.remove_css_class("compact")
 
     def _on_key_pressed(self, controller, keyval, keycode, state):
