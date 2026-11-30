@@ -2,11 +2,6 @@
 @define-color error-tint alpha(@error_color, 0.20);
 
 
-.numo-result {
-  font-size: 2em;
-  font-weight: 800;
-}
-
 .expression {
   font-size: 2em;
   font-weight: 700;
@@ -53,6 +48,15 @@ button.submit-icon {
   -gtk-icon-size: 1.4em;
   min-height: 44px;
   padding: 0px 36px;
+}
+
+.numo-result {
+  font-size: 2em;
+  font-weight: 800;
+}
+
+.numo-result.compact {
+  font-size: 1.8em;
 }
 
 image.results-meta-icon {

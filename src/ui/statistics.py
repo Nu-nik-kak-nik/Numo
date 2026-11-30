@@ -16,9 +16,11 @@ from numo.ui.session_dialog import NumoSessionDetailsDialog
 from numo.utils.error_builder import ErrorMixin
 from numo.core.settings_manager import SettingsManager
 from numo.core.ui_constants import (
+    MAX_COUNTER_VALUE_LONG,
+    MAX_MINUTES_LONG,
+    MAX_HOURS,
     MODE_ICONS,
     MODE_COLORS,
-    MAX_SUMMARY_LENGTH,
     mode_label,
     diff_label,
     stats_error_message,
@@ -29,7 +31,7 @@ from numo.utils.formatting import (
     format_duration_with_hours,
     format_timestamp,
     clamp_counter,
-    clamp_duration,
+    clamp_duration_time,
     clamp_accuracy,
 )
 from numo.utils.stats_manager import StatsManager
@@ -121,10 +123,20 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
     def _populate_overview(self) -> None:
         overview = self._stats.overview()
         self.sessions_label.set_label(str(overview["sessions"]))
-        self.game_time_label.set_label(format_duration_with_hours(overview["total_time"]))
-        self.avg_solve_label.set_label(format_duration(overview["time_to_task"]))
-        self.solved_label.set_label(str(overview["correct"]))
-        self.failed_label.set_label(str(overview["wrong"]))
+        self.game_time_label.set_label(
+            format_duration_with_hours(
+                clamp_duration_time(overview["total_time"], MAX_MINUTES_LONG)
+            )
+        )
+        self.avg_solve_label.set_label(
+            format_duration(clamp_duration_time(overview["time_to_task"], MAX_HOURS))
+        )
+        self.solved_label.set_label(
+            clamp_counter(overview["correct"], MAX_COUNTER_VALUE_LONG)
+        )
+        self.failed_label.set_label(
+            clamp_counter(overview["wrong"], MAX_COUNTER_VALUE_LONG)
+        )
 
         self._populate_accuracy(overview["accuracy"])
 
@@ -190,8 +202,10 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         custom_lbl.set_label(self._format_best_session(mode_best[Difficulty.CUSTOM]))
 
     def _populate_recent(self) -> None:
-        limit = self._settings.get_recent_sessions()
         self.recent_list.remove_all()
+        self._recent_rows.clear()
+
+        limit = self._settings.get_recent_sessions()
         sessions = self._stats.recent(limit)
         if not sessions:
             row = Adw.ActionRow(
@@ -253,8 +267,7 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         count = clamp_counter(s.correct)
         acc = clamp_accuracy(s.accuracy) if s.accuracy is not None else "0"
         prefix = f"{count} · {acc}% · "
-        budget = MAX_SUMMARY_LENGTH - len(prefix)
-        duration = clamp_duration(format_duration(s.elapsed_sec), budget)
+        duration = format_duration(clamp_duration_time(s.elapsed_sec))
         return prefix + duration
 
     def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:

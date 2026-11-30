@@ -5,10 +5,8 @@ from numo.core.ui_constants import (
     MAX_COUNTER_VALUE,
     MAX_ACCURACY_VALUE,
     MAX_ACCURACY_TEXT,
-    MAX_DURATION_LONG_LENGTH,
-    MAX_DURATION_LONG,
-    MAX_DURATION_SHORT,
-    MAX_TASK_SECONDS,
+    MAX_MINUTES_SHORT,
+    MAX_SECONDS,
 )
 
 
@@ -34,6 +32,9 @@ def format_timestamp(dt: datetime) -> str:
 
     now = GLib.DateTime.new_now_local()
 
+    if g_dt.compare(now) > 0:
+        return _("In the future")
+
     if _day_key(g_dt) == _day_key(now):
         return _("Today %s") % g_dt.format("%H:%M")
 
@@ -54,32 +55,29 @@ def date_with_seconds() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
-def clamp_counter(value: int) -> str:
-    if value > MAX_COUNTER_VALUE:
-        return f"+{MAX_COUNTER_VALUE}"
+def format_timer_data(seconds: float) -> float:
+    return seconds // 60
+
+
+def clamp_counter(value: int, counter: int = MAX_COUNTER_VALUE) -> str:
+    if value > counter:
+        return f"+{counter}"
     return str(value)
 
 
-def clamp_duration(text: str, budget: int) -> str:
-    if len(text) <= budget:
-        return text
-    if budget >= MAX_DURATION_LONG_LENGTH:
-        return MAX_DURATION_LONG
-    return MAX_DURATION_SHORT
+def clamp_duration_time(seconds: float, limit: float = MAX_MINUTES_SHORT) -> float:
+    if seconds > limit:
+        return limit
+    return seconds
+
+
+def clamp_task_seconds(time: int) -> str:
+    if time > MAX_SECONDS:
+        return f"+{MAX_SECONDS}"
+    return str(time)
 
 
 def clamp_accuracy(accuracy: float) -> str:
     if accuracy == MAX_ACCURACY_VALUE:
         return MAX_ACCURACY_TEXT
     return accuracy
-
-
-def clamp_long_duration(time: str) -> str:
-    if len(time) > MAX_DURATION_LONG_LENGTH:
-        return f"+{MAX_DURATION_LONG}"
-    return time
-
-def clamp_task_seconds(time: int) -> str:
-    if time > MAX_TASK_SECONDS:
-        return f"+{MAX_TASK_SECONDS}"
-    return str(time)

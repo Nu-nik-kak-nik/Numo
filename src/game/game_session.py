@@ -5,7 +5,7 @@ from numo.core.core_settings import GameMode, Difficulty, SessionOptions
 from numo.core.stats_schema import Session
 from numo.game.task import Task
 from numo.game.task_generator import TaskGenerator
-from numo.utils.formatting import format_duration
+from numo.utils.formatting import format_duration, format_timer_data
 
 
 
@@ -124,7 +124,7 @@ class GameSession:
             "difficulty" : self._difficulty,
             "correct" : self._correct,
             "wrong" : self._wrong,
-            "duration" : format_duration(self.elapsed_sec),
+            "duration" : self.elapsed_sec,
             "accuracy" : self._accuracy(),
         }
 
@@ -133,7 +133,7 @@ class GameSession:
                 dict_data["mode_data"] = self._options.max_mistakes
 
             case GameMode.TIMER:
-                dict_data["mode_data"] = self._options.duration_sec // 60
+                dict_data["mode_data"] = format_timer_data(self._options.duration_sec)
 
             case GameMode.TIMER_BONUS:
                 dict_data["mode_data"] = [

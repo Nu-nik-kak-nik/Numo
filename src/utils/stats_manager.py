@@ -67,8 +67,11 @@ class StatsManager:
             self._stats = StatsFile(version=SCHEMA_VERSION, app_version=self._app_version)
             try:
                 self.save()
-            except StatsError:
-                pass
+            except StatsError as e:
+                if self._on_warning is not None:
+                    self._on_warning(
+                        StatsError("stats_init_error", e.details)
+                    )
             return
 
         try:
@@ -86,17 +89,30 @@ class StatsManager:
         try:
             self._stats = StatsFile.from_dict(data)
             self._stats.app_version = self._app_version
+        except StatsError as e:
+            self._recreate(e)
+            return
         except (KeyError, ValueError, TypeError, MigrationError) as e:
             self._recreate(StatsError("stats_invalid_structure", str(e)))
             return
 
     def _recreate(self, error: StatsError) -> None:
         self._stats = StatsFile(version=SCHEMA_VERSION, app_version=self._app_version)
+        save_error = None
         try:
             self._save_internal()
-        except StatsError:
-            pass
-        if self._on_warning is not None:
+        except StatsError as e:
+            save_error = e
+
+        if self._on_warning is None:
+            return
+        if save_error is not None:
+            combined_details = (
+                f"{error.code}: {error.details or ''}; "
+                f"save failed: {save_error.details or save_error.code}"
+            )
+            self._on_warning(StatsError("stats_init_error", combined_details))
+        else:
             self._on_warning(error)
 
     def save(self) -> None:
@@ -171,9 +187,16 @@ class StatsManager:
             raise StatsError("import_invalid_structure", str(e))
 
         new_stats.app_version = self._app_version
+        old_stats = self._stats
         self._stats = new_stats
         self._trim()
-        self.save()
+
+        try:
+            self.save()
+        except StatsError:
+            self._stats = old_stats
+            self._mtime = None
+            raise
 
     def get_sessions(self) -> list[Session]:
         self.load()

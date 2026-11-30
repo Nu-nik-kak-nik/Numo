@@ -170,6 +170,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="survival_label">
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">10</property>
+                                <property name="width-chars">4</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -189,6 +192,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="timer_label">
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">10</property>
+                                <property name="width-chars">4</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -208,6 +214,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="bonus_initial_label">
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">10</property>
+                                <property name="width-chars">4</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -227,6 +236,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="bonus_extra_label">
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">10</property>
+                                <property name="width-chars">4</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -246,6 +258,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="tasks_label">
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">10</property>
+                                <property name="width-chars">4</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>

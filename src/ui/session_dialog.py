@@ -10,6 +10,7 @@ from gi.repository import Adw, Gtk
 from numo.core.core_settings import GameMode, Difficulty, RESOURCE_PATH_PREFIX
 from numo.core.stats_schema import Session
 from numo.core.ui_constants import (
+    MAX_MINUTES_LONG,
     mode_label,
     MODE_ICONS,
     MODE_COLORS,
@@ -22,6 +23,7 @@ from numo.utils.formatting import (
     format_duration,
     format_timestamp,
     clamp_counter,
+    clamp_duration_time,
 )
 from numo.utils.toast_builder import ToastMixin
 
@@ -84,9 +86,11 @@ class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
 
     def _populate_results(self) -> None:
         session = self._session
+        self.time_label.set_label(
+            format_duration(clamp_duration_time(session.elapsed_sec, MAX_MINUTES_LONG))
+        )
         self.correct_label.set_label(clamp_counter(session.correct))
         self.wrong_label.set_label(clamp_counter(session.wrong))
-        self.time_label.set_label(format_duration(session.elapsed_sec))
 
         if session.accuracy is None:
             self.accuracy_row.set_visible(False)

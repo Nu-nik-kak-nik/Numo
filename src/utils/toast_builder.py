@@ -2,8 +2,6 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
-from numo.core.ui_constants import stats_error_message
-
 
 class ToastMixin:
     @staticmethod

@@ -37,8 +37,10 @@ from numo.game.game_session import GameSession
 from numo.ui.task_dialog import NumoTasksStatsDialog
 from numo.utils.error_builder import ErrorMixin
 from numo.utils.formatting import (
+    format_duration,
     clamp_counter,
-    clamp_long_duration,
+    clamp_accuracy,
+    clamp_duration_time,
 )
 from numo.utils.stats_manager import StatsManager
 from numo.utils.task_recorder import TaskRecorder
@@ -52,6 +54,7 @@ from numo.core.ui_constants import (
     MODE_COLORS,
     DIFFICULTY_ICONS,
     MAX_LENGHT_ANSWER,
+    MAX_MINUTES_LONG,
 )
 
 
@@ -337,16 +340,18 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
             self._recorder is not None and self._recorder.has_records()
         )
 
-        self.results_big_icon.set_from_icon_name(MODE_ICONS[data["mode"]])
+        mode_icon = MODE_ICONS[data["mode"]]
+        self.results_big_icon.set_from_icon_name(mode_icon)
         self.results_value_correct.set_label(clamp_counter(data["correct"]))
         self.results_value_wrong.set_label(clamp_counter(data["wrong"]))
-        self.results_value_accuracy.set_label(str(data["accuracy"]))
-        self.results_value_time.set_label(clamp_long_duration(data["duration"]))
-        self.results_icon_mode.set_from_icon_name(MODE_ICONS[s.mode])
-        self.results_label_mode.set_label(mode_label(s.mode))
+        self.results_value_accuracy.set_label(clamp_accuracy(data["accuracy"]))
+        self.results_value_time.set_label(
+            format_duration(clamp_duration_time(data["duration"], MAX_MINUTES_LONG))
+        )
+        self.results_icon_mode.set_from_icon_name(mode_icon)
+        self.results_label_mode.set_label(mode_label(data["mode"]))
         self.results_icon_difficulty.set_from_icon_name(DIFFICULTY_ICONS[data["difficulty"]])
         self.results_label_difficulty.set_label(diff_label(data["difficulty"]))
-
         self._populate_end(data)
 
         page = self.nav_view.find_page("results")

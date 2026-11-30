@@ -8,6 +8,13 @@
     <property name="content-height">600</property>
     <property name="width-request">360</property>
     <property name="height-request">294</property>
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 400sp</condition>
+        <setter object="correct_label" property="visible">False</setter>
+        <setter object="wrong_label" property="visible">False</setter>
+      </object>
+    </child>
     <property name="child">
       <object class="AdwToastOverlay" id="toast_overlay">
         <property name="child">
@@ -47,7 +54,7 @@
                               </object>
                             </child>
                             <child>
-                              <object class="GtkLabel">
+                              <object class="GtkLabel" id="correct_label">
                                 <property name="label" translatable="yes">Correct</property>
                               </object>
                             </child>
@@ -71,7 +78,7 @@
                               </object>
                             </child>
                             <child>
-                              <object class="GtkLabel">
+                              <object class="GtkLabel" id="wrong_label">
                                 <property name="label" translatable="yes">Wrong</property>
                               </object>
                             </child>

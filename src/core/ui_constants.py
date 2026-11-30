@@ -17,14 +17,14 @@ MAX_LENGHT_ANSWER = 6
 
 MAX_TASK_RECORDS = 1000
 MAX_COUNTER_VALUE = 9999
-MAX_DURATION_LONG = "999:59"
-MAX_DURATION_SHORT = "99:59"
-MAX_DURATION_LONG_LENGTH = len(MAX_DURATION_LONG)
-MAX_DURATION_SHORT_LENGTH = len(MAX_DURATION_SHORT)
+MAX_COUNTER_VALUE_LONG = 9999999
 MAX_ACCURACY_VALUE = 100.0
 MAX_ACCURACY_TEXT = "100"
 MAX_SUMMARY_LENGTH = 21
-MAX_TASK_SECONDS = 999
+MAX_SECONDS = 999
+MAX_MINUTES_SHORT = 5999.0
+MAX_MINUTES_LONG = 59999.0
+MAX_HOURS = 35999999.0
 
 
 MODE_LABELS: dict[GameMode, str] = {
@@ -97,6 +97,9 @@ def stats_error_message(error: StatsError) -> str:
         "import_read_error": _("Failed to read the import file"),
         "import_invalid_json": _("The import file is not valid JSON"),
         "import_invalid_structure": _("The import file has an invalid structure"),
+        "stats_init_error": _("Failed to create the statistics file"),
+        "invalid_session_field": _("Session contains a field with invalid type"),
+        "negative_session_field": _("Session contains a negative value"),
     }
     return messages.get(error.code, _("An unknown statistics error occurred"))
 

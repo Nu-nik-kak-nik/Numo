@@ -2,7 +2,7 @@ from dataclasses import dataclass, asdict, field
 from datetime import datetime
 from typing import Self
 from numo.core.core_settings import Difficulty, GameMode, SCHEMA_VERSION, MIGRATIONS
-from numo.core.custom_errors import MigrationError
+from numo.core.custom_errors import MigrationError, StatsError
 from numo.utils.formatting import datetime_from_iso, date_with_seconds
 
 
@@ -19,6 +19,36 @@ class Session:
     initial_time_sec: int | None = None
     bonus_sec: int | None = None
     max_mistakes: int | None = None
+
+    def __post_init__(self) -> None:
+        self._validate_non_negative("correct", self.correct)
+        self._validate_non_negative("wrong", self.wrong)
+        self._validate_non_negative("elapsed_sec", self.elapsed_sec)
+
+        for name in (
+            "duration_sec",
+            "target_tasks",
+            "initial_time_sec",
+            "bonus_sec",
+            "max_mistakes",
+        ):
+            value = getattr(self, name)
+
+            if value is not None:
+                self._validate_non_negative(name, value)
+
+    @staticmethod
+    def _validate_non_negative(field_name: str, value: int | float) -> None:
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise StatsError(
+                "invalid_session_field",
+                f"{field_name} must be a number, got {type(value).__name__}.",
+            )
+        if value < 0:
+            raise StatsError(
+                "negative_session_field",
+                f"{field_name} must not be negative, got {value}.",
+            )
 
     @property
     def total(self) -> int:
