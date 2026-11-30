@@ -11,7 +11,9 @@ from gi.repository import Adw, Gtk, Gio, GLib
 from numo.core.core_settings import GameMode, Difficulty, RESOURCE_PATH_PREFIX
 from numo.core.stats_schema import Session
 from numo.core.custom_errors import StatsError
+from numo.ui.error_dialog import NumoErrorDialog
 from numo.ui.session_dialog import NumoSessionDetailsDialog
+from numo.utils.error_builder import ErrorMixin
 from numo.core.settings_manager import SettingsManager
 from numo.core.ui_constants import (
     MODE_ICONS,
@@ -31,11 +33,10 @@ from numo.utils.formatting import (
     clamp_accuracy,
 )
 from numo.utils.stats_manager import StatsManager
-from numo.utils.toast_builder import ToastMixin
 
 
 @Gtk.Template(resource_path=f"{RESOURCE_PATH_PREFIX}/ui/statistics.ui")
-class NumoStatsWindow(Adw.Dialog, ToastMixin):
+class NumoStatsWindow(Adw.Dialog, ErrorMixin):
     __gtype_name__ = "NumoStatsWindow"
 
     toast_overlay = Gtk.Template.Child()
@@ -259,7 +260,6 @@ class NumoStatsWindow(Adw.Dialog, ToastMixin):
     def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:
         dialog = NumoSessionDetailsDialog(session=session)
         dialog.present(self)
-        # print(f"Open session details from {session}")
 
     def _on_delete_activated(self, _row: Adw.ActionRow) -> None:
         dialog = Adw.AlertDialog(

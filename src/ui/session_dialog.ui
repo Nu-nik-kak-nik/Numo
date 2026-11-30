@@ -9,251 +9,255 @@
     <property name="width-request">360</property>
     <property name="height-request">294</property>
     <property name="child">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar"/>
-        </child>
-        <property name="content">
-          <object class="GtkScrolledWindow">
-            <property name="hscrollbar-policy">never</property>
-            <property name="vscrollbar-policy">automatic</property>
-            <property name="vexpand">True</property>
-            <property name="child">
-              <object class="AdwPreferencesPage">
-                <child>
-                  <object class="AdwPreferencesGroup">
-                    <property name="title" translatable="yes">Overview</property>
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwToolbarView">
+            <child type="top">
+              <object class="AdwHeaderBar"/>
+            </child>
+            <property name="content">
+              <object class="GtkScrolledWindow">
+                <property name="hscrollbar-policy">never</property>
+                <property name="vscrollbar-policy">automatic</property>
+                <property name="vexpand">True</property>
+                <property name="child">
+                  <object class="AdwPreferencesPage">
                     <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Mode</property>
-                        <child type="prefix">
-                          <object class="GtkImage" id="mode_icon">
-                            <property name="icon-name">input-gaming-symbolic</property>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Overview</property>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Mode</property>
+                            <child type="prefix">
+                              <object class="GtkImage" id="mode_icon">
+                                <property name="icon-name">input-gaming-symbolic</property>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="mode_label">
+                                <style><class name="heading"/></style>
+                              </object>
+                            </child>
                           </object>
                         </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="mode_label">
-                            <style><class name="heading"/></style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
 
-                    <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Difficulty</property>
-                        <child type="prefix">
-                          <object class="GtkImage" id="difficulty_icon">
-                            <property name="icon-name">tree-circle-symbolic</property>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Difficulty</property>
+                            <child type="prefix">
+                              <object class="GtkImage" id="difficulty_icon">
+                                <property name="icon-name">tree-circle-symbolic</property>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="difficulty_label">
+                                <style><class name="heading"/></style>
+                              </object>
+                            </child>
                           </object>
                         </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="difficulty_label">
-                            <style><class name="heading"/></style>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Date</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">calendar-symbolic</property>
+                                <style><class name="accent"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="date_label">
+                                <style>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Date</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">calendar-symbolic</property>
-                            <style><class name="accent"/></style>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Results</property>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Time played</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">document-open-recent-symbolic</property>
+                                <style><class name="success"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="time_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="date_label">
-                            <style>
-                              <class name="numeric"/>
-                            </style>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Solved</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">object-select-symbolic</property>
+                                <style><class name="success"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="correct_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Failed</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">cross-symbolic</property>
+                                <style><class name="error"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="wrong_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="accuracy_row">
+                            <property name="title" translatable="yes">Accuracy</property>
+                            <child type="prefix">
+                              <object class="GtkImage" id="accuracy_icon">
+                                <property name="icon-name">emblem-important-symbolic</property>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="accuracy_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup" id="mode_details_group">
+                        <property name="title" translatable="yes">Mode Settings</property>
+                        <child>
+                          <object class="AdwActionRow" id="survival_row">
+                            <property name="title" translatable="yes">Mistakes allowed</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">input-gaming-symbolic</property>
+                                <style><class name="accent"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="survival_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="timer_row">
+                            <property name="title" translatable="yes">Duration</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">document-open-recent-symbolic</property>
+                                <style><class name="warning"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="timer_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="bonus_initial_row">
+                            <property name="title" translatable="yes">Initial time</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">alarm-symbolic</property>
+                                <style><class name="success"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="bonus_initial_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="bonus_extra_row">
+                            <property name="title" translatable="yes">Bonus per correct answer</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">alarm-symbolic</property>
+                                <style><class name="success"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="bonus_extra_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="tasks_row">
+                            <property name="title" translatable="yes">Target tasks</property>
+                            <child type="prefix">
+                              <object class="GtkImage">
+                                <property name="icon-name">view-list-symbolic</property>
+                                <style><class name="error"/></style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkLabel" id="tasks_label">
+                                <style>
+                                  <class name="heading"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
                       </object>
                     </child>
                   </object>
-                </child>
-                <child>
-                  <object class="AdwPreferencesGroup">
-                    <property name="title" translatable="yes">Results</property>
-                    <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Time played</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">document-open-recent-symbolic</property>
-                            <style><class name="success"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="time_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Solved</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">object-select-symbolic</property>
-                            <style><class name="success"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="correct_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Failed</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">cross-symbolic</property>
-                            <style><class name="error"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="wrong_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="accuracy_row">
-                        <property name="title" translatable="yes">Accuracy</property>
-                        <child type="prefix">
-                          <object class="GtkImage" id="accuracy_icon">
-                            <property name="icon-name">emblem-important-symbolic</property>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="accuracy_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-                <child>
-                  <object class="AdwPreferencesGroup" id="mode_details_group">
-                    <property name="title" translatable="yes">Mode Settings</property>
-                    <child>
-                      <object class="AdwActionRow" id="survival_row">
-                        <property name="title" translatable="yes">Mistakes allowed</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">input-gaming-symbolic</property>
-                            <style><class name="accent"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="survival_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="timer_row">
-                        <property name="title" translatable="yes">Duration</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">document-open-recent-symbolic</property>
-                            <style><class name="warning"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="timer_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="bonus_initial_row">
-                        <property name="title" translatable="yes">Initial time</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">alarm-symbolic</property>
-                            <style><class name="success"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="bonus_initial_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="bonus_extra_row">
-                        <property name="title" translatable="yes">Bonus per correct answer</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">alarm-symbolic</property>
-                            <style><class name="success"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="bonus_extra_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="tasks_row">
-                        <property name="title" translatable="yes">Target tasks</property>
-                        <child type="prefix">
-                          <object class="GtkImage">
-                            <property name="icon-name">view-list-symbolic</property>
-                            <style><class name="error"/></style>
-                          </object>
-                        </child>
-                        <child type="suffix">
-                          <object class="GtkLabel" id="tasks_label">
-                            <style>
-                              <class name="heading"/>
-                              <class name="numeric"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                  </object>
-                </child>
+                </property>
               </object>
             </property>
           </object>

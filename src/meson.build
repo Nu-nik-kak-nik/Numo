@@ -55,6 +55,7 @@ python_sources = {
   'utils' : [
     'utils/__init__.py',
     'utils/stats_manager.py',
+    'utils/error_builder.py',
     'utils/formatting.py',
     'utils/stats_migrations.py',
     'utils/task_recorder.py',

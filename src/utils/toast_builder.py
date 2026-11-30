@@ -2,9 +2,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
-from numo.core.custom_errors import StatsError
 from numo.core.ui_constants import stats_error_message
-from numo.ui.error_dialog import NumoErrorDialog
 
 
 class ToastMixin:
@@ -14,10 +12,6 @@ class ToastMixin:
         toast.set_timeout(timeout)
         return toast
 
-    def _add_toast(self, toast: Adw.Toast) -> None:
-        """subclasses must override this method"""
-        raise NotImplementedError
-
     def show_toast(self, message: str, timeout: int = 3) -> None:
         self._add_toast(self._build_toast(message, timeout))
 
@@ -25,23 +19,27 @@ class ToastMixin:
         self,
         message: str,
         details: str,
-        timeout: int = 5
-    ) -> Adw.Toast:
+        timeout: int = 5,
+    ) -> None:
         toast = self._build_toast(message, timeout)
         toast.set_button_label(_("Details"))
-        toast.connect("button-clicked", self._on_details_clicked, message, details)
+        toast.connect(
+            "button-clicked",
+            lambda *_: self._on_details(message, details)
+        )
         self._add_toast(toast)
 
-    def _on_details_clicked(
-        self,
-        _toast: Adw.Toast,
-        message: str,
-        details: str
-    ) -> None:
-        dialog = NumoErrorDialog(short_message=message, details=details)
-        dialog.present(self)
+    def _add_toast(self, toast: Adw.Toast) -> None:
+        """subclasses must override this method"""
+        raise NotImplementedError
 
-    def show_stats_error(self, error: StatsError) -> None:
-        message = stats_error_message(error)
-        details = f"{error.code}: {error.details}" if error.details else error.code
-        self.show_detailed_toast(message, details)
+    def _on_details(self, message: str, details: str) -> None:
+        """subclasses must override this method"""
+        dialog = Adw.AlertDialog(
+            heading=message,
+            body=details,
+        )
+        dialog.add_response("close", _("Close"))
+        dialog.set_default_response("close")
+        dialog.set_close_response("close")
+        dialog.present(self)

@@ -9,10 +9,11 @@ from gettext import gettext as _
 from gi.repository import Adw, Gdk, Gtk
 
 from numo.core.core_settings import RESOURCE_PATH_PREFIX
+from numo.utils.toast_builder import ToastMixin
 
 
 @Gtk.Template(resource_path=f"{RESOURCE_PATH_PREFIX}/ui/error_dialog.ui")
-class NumoErrorDialog(Adw.Dialog):
+class NumoErrorDialog(Adw.Dialog, ToastMixin):
     __gtype_name__ = "NumoErrorDialog"
 
     toast_overlay = Gtk.Template.Child()
@@ -28,10 +29,10 @@ class NumoErrorDialog(Adw.Dialog):
         self.details_view.get_buffer().set_text(details)
         self.copy_button.connect("clicked", self._on_copy_clicked)
 
+    def _add_toast(self, toast: Adw.Toast) -> None:
+        self.toast_overlay.add_toast(toast)
+
     def _on_copy_clicked(self, _button) -> None:
         clipboard = Gdk.Display.get_default().get_clipboard()
         clipboard.set(self._details)
-
-        toast = Adw.Toast(title=_("Copied to clipboard"))
-        toast.set_timeout(2)
-        self.toast_overlay.add_toast(toast)
+        self.show_toast(_("Copied to clipboard"), 2)

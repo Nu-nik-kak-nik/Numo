@@ -23,11 +23,14 @@ from numo.utils.formatting import (
     format_timestamp,
     clamp_counter,
 )
+from numo.utils.toast_builder import ToastMixin
 
 
 @Gtk.Template(resource_path=f"{RESOURCE_PATH_PREFIX}/ui/session_dialog.ui")
-class NumoSessionDetailsDialog(Adw.Dialog):
+class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
     __gtype_name__ = "NumoSessionDetailsDialog"
+
+    toast_overlay = Gtk.Template.Child()
 
     date_label = Gtk.Template.Child()
     mode_icon = Gtk.Template.Child()
@@ -58,6 +61,9 @@ class NumoSessionDetailsDialog(Adw.Dialog):
         super().__init__(**kwargs)
         self._session = session
         self._populate()
+
+    def _add_toast(self, toast: Adw.Toast) -> None:
+        self.toast_overlay.add_toast(toast)
 
     def _populate(self) -> None:
         self._populate_overview()

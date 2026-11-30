@@ -35,17 +35,16 @@ from numo.core.custom_errors import StatsError
 from numo.core.settings_manager import SettingsManager
 from numo.game.game_session import GameSession
 from numo.ui.task_dialog import NumoTasksStatsDialog
+from numo.utils.error_builder import ErrorMixin
 from numo.utils.formatting import (
     clamp_counter,
     clamp_long_duration,
 )
 from numo.utils.stats_manager import StatsManager
 from numo.utils.task_recorder import TaskRecorder
-from numo.utils.toast_builder import ToastMixin
 from numo.core.ui_constants import (
     mode_label,
     diff_label,
-    stats_error_message,
     TICK_INTERVAL_MS,
     FEEDBACK_DURATION_MS,
     BONUS_FADE_MS,
@@ -57,7 +56,7 @@ from numo.core.ui_constants import (
 
 
 @Gtk.Template(resource_path=f"{RESOURCE_PATH_PREFIX}/ui/window.ui")
-class NumoWindow(Adw.ApplicationWindow, ToastMixin):
+class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
     __gtype_name__ = 'NumoWindow'
 
     toast_overlay = Gtk.Template.Child()
