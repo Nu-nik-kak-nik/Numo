@@ -21,7 +21,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gettext import gettext as _, ngettext
+from gettext import gettext as _
 
 from gi.repository import Adw, Gtk, GLib, Gdk
 
@@ -38,9 +38,14 @@ from numo.ui.task_dialog import NumoTasksStatsDialog
 from numo.utils.error_builder import ErrorMixin
 from numo.utils.formatting import (
     format_duration,
+    format_seconds,
+    format_minutes,
+    format_bonus_time,
+    format_lives,
+    format_tasks_count,
     clamp_counter,
     clamp_accuracy,
-    clamp_duration_time,
+    clamp_duration,
 )
 from numo.utils.stats_manager import StatsManager
 from numo.utils.task_recorder import TaskRecorder
@@ -253,7 +258,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         if show_bonus:
             bonus = self._session._options.bonus_sec or 0
             self.bonus_label.set_opacity(1.0)
-            self.bonus_label.set_label(_("%(bonus)d s") % {"bonus": bonus})
+            self.bonus_label.set_label(format_seconds(f"+{bonus}"))
 
         def restore():
             self.expression_label.remove_css_class(css_class)
@@ -346,7 +351,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self.results_value_wrong.set_label(clamp_counter(data["wrong"]))
         self.results_value_accuracy.set_label(clamp_accuracy(data["accuracy"]))
         self.results_value_time.set_label(
-            format_duration(clamp_duration_time(data["duration"], MAX_MINUTES_LONG))
+            format_duration(clamp_duration(data["duration"], MAX_MINUTES_LONG))
         )
         self.results_icon_mode.set_from_icon_name(mode_icon)
         self.results_label_mode.set_label(mode_label(data["mode"]))
@@ -357,31 +362,27 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         page = self.nav_view.find_page("results")
         self.nav_view.push(page)
 
-    def _populate_end(self, data: dict[str, int | float | list[int]]) -> None:
+    def _populate_end(self, data: dict[str, int | float | list[int] | str]) -> None:
         options = self._session._options
 
         match data["mode"]:
             case GameMode.SURVIVAL:
-                count = data["mode_data"] or 0
-                self.results_label_extra.set_label(
-                    ngettext("%(count)d life", "%(count)d lives", count) % {"count": count}
-                )
+                value = data["mode_data"] or 0
+                self.results_label_extra.set_label(format_lives(value))
+
             case GameMode.TIMER:
-                self.results_label_extra.set_label(
-                    _("%(minutes)d min") % {"minutes": data["mode_data"] or 0}
-                )
+                value = data["mode_data"] or 0
+                self.results_label_extra.set_label(format_minutes(value))
+
             case GameMode.TIMER_BONUS:
+                initial, bonus = data["mode_data"]
                 self.results_label_extra.set_label(
-                    _("%(initial)d s + %(bonus)d s") % {
-                        "initial": options.initial_time_sec or 0,
-                        "bonus": options.bonus_sec or 0,
-                    }
+                    format_bonus_time(initial, bonus)
                 )
+
             case GameMode.TASKS:
-                count = data["mode_data"] or 0
-                self.results_label_extra.set_label(
-                    ngettext("%(count)d task", "%(count)d tasks", count) % {"count": count}
-                )
+                value = data["mode_data"] or 0
+                self.results_label_extra.set_label(format_tasks_count(value))
 
             case _:
                 self.results_label_extra.set_label(0)

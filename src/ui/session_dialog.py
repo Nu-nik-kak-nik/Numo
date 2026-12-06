@@ -3,13 +3,12 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gettext import gettext as _
-
 from gi.repository import Adw, Gtk
 
 from numo.core.core_settings import GameMode, Difficulty, RESOURCE_PATH_PREFIX
 from numo.core.stats_schema import Session
 from numo.core.ui_constants import (
+    MAX_COUNTER_VALUE_LONG,
     MAX_MINUTES_LONG,
     mode_label,
     MODE_ICONS,
@@ -22,8 +21,11 @@ from numo.core.ui_constants import (
 from numo.utils.formatting import (
     format_duration,
     format_timestamp,
+    format_seconds,
+    format_minutes,
+    seconds_to_minutes,
     clamp_counter,
-    clamp_duration_time,
+    clamp_duration,
 )
 from numo.utils.toast_builder import ToastMixin
 
@@ -87,10 +89,10 @@ class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
     def _populate_results(self) -> None:
         session = self._session
         self.time_label.set_label(
-            format_duration(clamp_duration_time(session.elapsed_sec, MAX_MINUTES_LONG))
+            format_duration(clamp_duration(session.elapsed_sec, MAX_MINUTES_LONG))
         )
-        self.correct_label.set_label(clamp_counter(session.correct))
-        self.wrong_label.set_label(clamp_counter(session.wrong))
+        self.correct_label.set_label(clamp_counter(session.correct, MAX_COUNTER_VALUE_LONG))
+        self.wrong_label.set_label(clamp_counter(session.wrong, MAX_COUNTER_VALUE_LONG))
 
         if session.accuracy is None:
             self.accuracy_row.set_visible(False)
@@ -112,7 +114,7 @@ class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
         if session.duration_sec is not None:
             self.timer_row.set_visible(True)
             self.timer_label.set_label(
-                _("%(minutes)d min") % {"minutes": session.duration_sec // 60}
+                format_minutes(seconds_to_minutes(session.duration_sec))
             )
         else:
             self.timer_row.set_visible(False)
@@ -120,16 +122,14 @@ class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
         if session.initial_time_sec is not None:
             self.bonus_initial_row.set_visible(True)
             self.bonus_initial_label.set_label(
-                _("%(seconds)d s") % {"seconds": session.initial_time_sec}
+                format_seconds(session.initial_time_sec)
             )
         else:
             self.bonus_initial_row.set_visible(False)
 
         if session.bonus_sec is not None:
             self.bonus_extra_row.set_visible(True)
-            self.bonus_extra_label.set_label(
-                _("%(seconds)d s") % {"seconds": session.bonus_sec}
-            )
+            self.bonus_extra_label.set_label(format_seconds(session.bonus_sec))
         else:
             self.bonus_extra_row.set_visible(False)
 

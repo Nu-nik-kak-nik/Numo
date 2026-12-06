@@ -16,3 +16,4 @@ src/ui/task_dialog.ui
 src/ui/window.py
 src/ui/window.ui
 src/utils/formatting.py
+src/utils/toast_builder.py

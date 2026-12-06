@@ -1,5 +1,5 @@
 from datetime import datetime
-from gettext import gettext as _
+from gettext import gettext as _, ngettext
 from gi.repository import GLib
 from numo.core.ui_constants import (
     MAX_COUNTER_VALUE,
@@ -48,15 +48,35 @@ def _day_key(dt: GLib.DateTime) -> str:
 
 
 def datetime_from_iso(timestamp: str) -> datetime:
-        return datetime.fromisoformat(timestamp)
+    return datetime.fromisoformat(timestamp)
 
 
 def date_with_seconds() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
-def format_timer_data(seconds: float) -> float:
-    return seconds // 60
+def seconds_to_minutes(seconds: float | int) -> int:
+    return int(seconds) // 60
+
+
+def format_seconds(seconds: int | str) -> str:
+    return _("%(seconds)s s") % {"seconds": seconds}
+
+
+def format_minutes(minutes: int) -> str:
+    return _("%(minutes)d min") % {"minutes": minutes}
+
+
+def format_bonus_time(initial: int | None, bonus: int | None) -> str:
+    return _("%(initial)d s + %(bonus)d s") % {"initial": initial or 0, "bonus": bonus or 0}
+
+
+def format_lives(count: int) -> str:
+    return ngettext("%(count)d life", "%(count)d lives", count) % {"count": count}
+
+
+def format_tasks_count(count: int) -> str:
+    return ngettext("%(count)d task", "%(count)d tasks", count) % {"count": count}
 
 
 def clamp_counter(value: int, counter: int = MAX_COUNTER_VALUE) -> str:
@@ -65,7 +85,7 @@ def clamp_counter(value: int, counter: int = MAX_COUNTER_VALUE) -> str:
     return str(value)
 
 
-def clamp_duration_time(seconds: float, limit: float = MAX_MINUTES_SHORT) -> float:
+def clamp_duration(seconds: float | int, limit: float = MAX_MINUTES_SHORT) -> float:
     if seconds > limit:
         return limit
     return seconds
@@ -80,4 +100,4 @@ def clamp_task_seconds(time: int) -> str:
 def clamp_accuracy(accuracy: float) -> str:
     if accuracy == MAX_ACCURACY_VALUE:
         return MAX_ACCURACY_TEXT
-    return accuracy
+    return str(accuracy)

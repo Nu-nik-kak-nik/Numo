@@ -31,7 +31,7 @@ from numo.utils.formatting import (
     format_duration_with_hours,
     format_timestamp,
     clamp_counter,
-    clamp_duration_time,
+    clamp_duration,
     clamp_accuracy,
 )
 from numo.utils.stats_manager import StatsManager
@@ -125,11 +125,11 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         self.sessions_label.set_label(str(overview["sessions"]))
         self.game_time_label.set_label(
             format_duration_with_hours(
-                clamp_duration_time(overview["total_time"], MAX_MINUTES_LONG)
+                clamp_duration(overview["total_time"], MAX_MINUTES_LONG)
             )
         )
         self.avg_solve_label.set_label(
-            format_duration(clamp_duration_time(overview["time_to_task"], MAX_HOURS))
+            format_duration(clamp_duration(overview["time_to_task"], MAX_HOURS))
         )
         self.solved_label.set_label(
             clamp_counter(overview["correct"], MAX_COUNTER_VALUE_LONG)
@@ -267,7 +267,7 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         count = clamp_counter(s.correct)
         acc = clamp_accuracy(s.accuracy) if s.accuracy is not None else "0"
         prefix = f"{count} · {acc}% · "
-        duration = format_duration(clamp_duration_time(s.elapsed_sec))
+        duration = format_duration(clamp_duration(s.elapsed_sec))
         return prefix + duration
 
     def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:

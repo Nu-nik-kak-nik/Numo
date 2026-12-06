@@ -161,7 +161,7 @@
                         <property name="title" translatable="yes">Mode Settings</property>
                         <child>
                           <object class="AdwActionRow" id="survival_row">
-                            <property name="title" translatable="yes">Mistakes allowed</property>
+                            <property name="title" translatable="yes">Lives</property>
                             <child type="prefix">
                               <object class="GtkImage">
                                 <property name="icon-name">input-gaming-symbolic</property>
