@@ -35,12 +35,18 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
         if len(self._records) >= MAX_TASK_RECORDS:
             self.show_toast(_("Record limit reached"))
 
-        self.correct_toggle.connect("toggled", self._on_filter_changed)
-        self.wrong_toggle.connect("toggled", self._on_filter_changed)
-
+        self._connect_signals()
         self._populate_list()
         self.tasks_list.set_filter_func(self._filter_row)
         self._on_filter_changed()
+
+    def _connect_signals(self) -> None:
+        self.correct_toggle.connect("toggled", self._on_filter_changed)
+        self.wrong_toggle.connect("toggled", self._on_filter_changed)
+
+    def _populate_list(self) -> None:
+        for record in self._records[:MAX_TASK_RECORDS]:
+            self.tasks_list.append(self._create_row(record))
 
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
@@ -48,10 +54,6 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
     def _update_empty_message(self, title: str, description: str) -> None:
         self.empty_page.set_title(title)
         self.empty_page.set_description(description)
-
-    def _populate_list(self) -> None:
-        for record in self._records[:MAX_TASK_RECORDS]:
-            self.tasks_list.append(self._create_row(record))
 
     def _create_row(self, record: TaskRecord) -> Adw.ActionRow:
         row = Adw.ActionRow()
@@ -116,3 +118,4 @@ class NumoTasksStatsDialog(Adw.Dialog, ToastMixin):
                 _("You didn't make any mistakes.")
             )
         self.content_stack.set_visible_child(self.empty_page)
+

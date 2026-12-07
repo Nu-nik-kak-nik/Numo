@@ -66,13 +66,13 @@ class NumoSessionDetailsDialog(Adw.Dialog, ToastMixin):
         self._session = session
         self._populate()
 
-    def _add_toast(self, toast: Adw.Toast) -> None:
-        self.toast_overlay.add_toast(toast)
-
     def _populate(self) -> None:
         self._populate_overview()
         self._populate_results()
         self._populate_mode_details()
+
+    def _add_toast(self, toast: Adw.Toast) -> None:
+        self.toast_overlay.add_toast(toast)
 
     def _populate_overview(self) -> None:
         session = self._session

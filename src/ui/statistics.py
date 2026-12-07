@@ -166,6 +166,11 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         for _label, row in self._best_entries.values():
             row.connect("activated", self._on_row_activated)
 
+    def _populate(self) -> None:
+        self._populate_overview()
+        self._populate_best()
+        self._populate_recent()
+
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
 
@@ -183,11 +188,6 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
             row.set_subtitle(base)
             if hasattr(row, "_suffix_label"):
                 row._suffix_label.set_visible(True)
-
-    def _populate(self) -> None:
-        self._populate_overview()
-        self._populate_best()
-        self._populate_recent()
 
     def _populate_overview(self) -> None:
         overview = self._stats.overview()

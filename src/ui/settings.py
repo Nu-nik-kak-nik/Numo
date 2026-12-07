@@ -96,8 +96,7 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
         self._connect_non_negative_switch()
         self._connect_buttons()
         self._bind_stats_settings()
-
-        self._gio.connect("changed", self._on_custom_settings_changed)
+        self._connect_settings_changed()
 
     def _connect_difficulty(self) -> None:
         self._sync_difficulty_from_settings()
@@ -130,6 +129,9 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
 
     def _bind_result_settings(self) -> None:
         self._gio.bind("record-task-details", self.record_task_details_row, "active", Gio.SettingsBindFlags.DEFAULT)
+
+    def _connect_settings_changed(self) -> None:
+        self._gio.connect("changed", self._on_custom_settings_changed)
 
     def _connect_non_negative_switch(self) -> None:
         self.custom_sub_min.connect("notify::value", self._on_sub_min_changed_for_switch)

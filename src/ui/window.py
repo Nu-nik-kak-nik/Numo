@@ -119,16 +119,20 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self._connect_signals()
 
     def _connect_signals(self) -> None:
+        self._connect_home_signals()
+        self._connect_game_signals()
+        self._connect_results_signals()
+        self._connect_layout_signals()
+
+    def _connect_home_signals(self) -> None:
         self.mode_survival.connect("activated", lambda *_: self._start_game(GameMode.SURVIVAL))
         self.mode_timer.connect("activated", lambda *_: self._start_game(GameMode.TIMER))
         self.mode_timer_bonus.connect("activated", lambda *_: self._start_game(GameMode.TIMER_BONUS))
         self.mode_tasks.connect("activated", lambda *_: self._start_game(GameMode.TASKS))
 
+    def _connect_game_signals(self) -> None:
         self.game_back_button.connect("clicked", self._on_game_back_clicked)
         self.submit_button.connect("clicked", self._on_submit_clicked)
-        self.results_ok_button.connect("clicked", self._on_results_ok_clicked)
-        self.task_stats_button.connect("clicked", self._on_task_stats_clicked)
-
         self.answer_entry.connect("activate", self._on_answer_activated)
         self.answer_entry.set_max_length(MAX_LENGHT_ANSWER)
 
@@ -136,13 +140,18 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self._key_controller.connect("key-pressed", self._on_key_pressed)
         self.add_controller(self._key_controller)
 
+    def _connect_results_signals(self) -> None:
+        self.results_ok_button.connect("clicked", self._on_results_ok_clicked)
+        self.task_stats_button.connect("clicked", self._on_task_stats_clicked)
+
+    def _connect_layout_signals(self) -> None:
         self.compact_breakpoint.connect("apply", self._on_compact_apply)
         self.compact_breakpoint.connect("unapply", self._on_compact_unapply)
 
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
 
-    def _on_compact_apply(self, *args):
+    def _on_compact_apply(self, *args) -> None:
         self.expression_label.add_css_class("compact")
         self.results_value_correct.add_css_class("compact")
         self.results_value_wrong.add_css_class("compact")
@@ -150,7 +159,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self.results_value_time.add_css_class("compact")
         self.results_big_icon.add_css_class("compact")
 
-    def _on_compact_unapply(self, *args):
+    def _on_compact_unapply(self, *args) -> None:
         self.expression_label.remove_css_class("compact")
         self.results_value_correct.remove_css_class("compact")
         self.results_value_wrong.remove_css_class("compact")
@@ -158,7 +167,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self.results_value_time.remove_css_class("compact")
         self.results_big_icon.remove_css_class("compact")
 
-    def _on_key_pressed(self, controller, keyval, keycode, state):
+    def _on_key_pressed(self, controller, keyval, keycode, state) -> bool:
         page = self.nav_view.get_visible_page()
         if page is None:
             return False
@@ -270,7 +279,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
             self.bonus_label.set_opacity(1.0)
             self.bonus_label.set_label(format_seconds(f"+{bonus}"))
 
-        def restore():
+        def restore() -> None | bool:
             self.expression_label.remove_css_class(css_class)
             if show_bonus:
                 self._fade_out_bonus()
