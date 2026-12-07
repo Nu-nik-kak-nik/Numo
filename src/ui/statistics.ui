@@ -162,7 +162,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_survival_easy_row">
                             <property name="title" translatable="yes">Easy</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -174,7 +174,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_survival_medium_row">
                             <property name="title" translatable="yes">Medium</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -186,7 +186,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_survival_hard_row">
                             <property name="title" translatable="yes">Hard</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -198,7 +198,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_survival_custom_row">
                             <property name="title" translatable="yes">Custom</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -221,7 +221,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_timer_easy_row">
                             <property name="title" translatable="yes">Easy</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -233,7 +233,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_timer_medium_row">
                             <property name="title" translatable="yes">Medium</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -245,7 +245,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_timer_hard_row">
                             <property name="title" translatable="yes">Hard</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -257,7 +257,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_timer_custom_row">
                             <property name="title" translatable="yes">Custom</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -280,7 +280,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_bonus_easy_row">
                             <property name="title" translatable="yes">Easy</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -292,7 +292,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_bonus_medium_row">
                             <property name="title" translatable="yes">Medium</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -304,7 +304,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_bonus_hard_row">
                             <property name="title" translatable="yes">Hard</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -316,7 +316,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_bonus_custom_row">
                             <property name="title" translatable="yes">Custom</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -339,7 +339,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_tasks_easy_row">
                             <property name="title" translatable="yes">Easy</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -351,7 +351,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_tasks_medium_row">
                             <property name="title" translatable="yes">Medium</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -363,7 +363,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_tasks_hard_row">
                             <property name="title" translatable="yes">Hard</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">
@@ -375,7 +375,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="best_tasks_custom_row">
                             <property name="title" translatable="yes">Custom</property>
                             <property name="title-lines">2</property>
                             <child type="suffix">

@@ -71,11 +71,31 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
     best_tasks_hard = Gtk.Template.Child()
     best_tasks_custom = Gtk.Template.Child()
 
-    recent_list = Gtk.Template.Child()
+    best_survival_easy_row = Gtk.Template.Child()
+    best_survival_medium_row = Gtk.Template.Child()
+    best_survival_hard_row = Gtk.Template.Child()
+    best_survival_custom_row = Gtk.Template.Child()
+
+    best_timer_easy_row = Gtk.Template.Child()
+    best_timer_medium_row = Gtk.Template.Child()
+    best_timer_hard_row = Gtk.Template.Child()
+    best_timer_custom_row = Gtk.Template.Child()
+
+    best_bonus_easy_row = Gtk.Template.Child()
+    best_bonus_medium_row = Gtk.Template.Child()
+    best_bonus_hard_row = Gtk.Template.Child()
+    best_bonus_custom_row = Gtk.Template.Child()
+
+    best_tasks_easy_row = Gtk.Template.Child()
+    best_tasks_medium_row = Gtk.Template.Child()
+    best_tasks_hard_row = Gtk.Template.Child()
+    best_tasks_custom_row = Gtk.Template.Child()
 
     export_stats_row = Gtk.Template.Child()
     import_stats_row = Gtk.Template.Child()
     delete_stats_row = Gtk.Template.Child()
+
+    recent_list = Gtk.Template.Child()
 
     compact_breakpoint = Gtk.Template.Child()
 
@@ -85,17 +105,66 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         self._stats = stats_manager
         self._settings = settings
         self._recent_rows: list[tuple[Adw.ActionRow, Session]] = []
+        self._best_entries: dict[
+            tuple[GameMode, Difficulty], tuple[Gtk.Label, Adw.ActionRow]
+        ] = {
+            (GameMode.SURVIVAL, Difficulty.EASY):
+                (self.best_survival_easy, self.best_survival_easy_row),
+            (GameMode.SURVIVAL, Difficulty.MEDIUM):
+                (self.best_survival_medium, self.best_survival_medium_row),
+            (GameMode.SURVIVAL, Difficulty.HARD):
+                (self.best_survival_hard, self.best_survival_hard_row),
+            (GameMode.SURVIVAL, Difficulty.CUSTOM):
+                (self.best_survival_custom, self.best_survival_custom_row),
+
+            (GameMode.TIMER, Difficulty.EASY):
+                (self.best_timer_easy, self.best_timer_easy_row),
+            (GameMode.TIMER, Difficulty.MEDIUM):
+                (self.best_timer_medium, self.best_timer_medium_row),
+            (GameMode.TIMER, Difficulty.HARD):
+                (self.best_timer_hard, self.best_timer_hard_row),
+            (GameMode.TIMER, Difficulty.CUSTOM):
+                (self.best_timer_custom, self.best_timer_custom_row),
+
+            (GameMode.TIMER_BONUS, Difficulty.EASY):
+                (self.best_bonus_easy, self.best_bonus_easy_row),
+            (GameMode.TIMER_BONUS, Difficulty.MEDIUM):
+                (self.best_bonus_medium, self.best_bonus_medium_row),
+            (GameMode.TIMER_BONUS, Difficulty.HARD):
+                (self.best_bonus_hard, self.best_bonus_hard_row),
+            (GameMode.TIMER_BONUS, Difficulty.CUSTOM):
+                (self.best_bonus_custom, self.best_bonus_custom_row),
+
+            (GameMode.TASKS, Difficulty.EASY):
+                (self.best_tasks_easy, self.best_tasks_easy_row),
+            (GameMode.TASKS, Difficulty.MEDIUM):
+                (self.best_tasks_medium, self.best_tasks_medium_row),
+            (GameMode.TASKS, Difficulty.HARD):
+                (self.best_tasks_hard, self.best_tasks_hard_row),
+            (GameMode.TASKS, Difficulty.CUSTOM):
+                (self.best_tasks_custom, self.best_tasks_custom_row),
+        }
 
         self._connect_signals()
         self._populate()
 
     def _connect_signals(self) -> None:
+        self._connect_data_signals()
+        self._connect_best_signals()
+        self._connect_layout_signals()
+
+    def _connect_data_signals(self) -> None:
         self.delete_stats_row.connect("activated", self._on_delete_activated)
         self.export_stats_row.connect("activated", self._on_export_activated)
         self.import_stats_row.connect("activated", self._on_import_activated)
 
+    def _connect_layout_signals(self) -> None:
         self.compact_breakpoint.connect("apply", self._on_compact_mode)
         self.compact_breakpoint.connect("unapply", self._on_wide_mode)
+
+    def _connect_best_signals(self) -> None:
+        for _label, row in self._best_entries.values():
+            row.connect("activated", self._on_row_activated)
 
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
@@ -158,48 +227,23 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
 
     def _populate_best(self) -> None:
         best = self._stats.best_sessions()
+        for (mode, diff), (label, row) in self._best_entries.items():
+            self._fill_best_label(label, row, best[mode][diff])
 
-        self._fill_best_group(
-            best[GameMode.SURVIVAL],
-            self.best_survival_easy,
-            self.best_survival_medium,
-            self.best_survival_hard,
-            self.best_survival_custom,
-        )
-        self._fill_best_group(
-            best[GameMode.TIMER],
-            self.best_timer_easy,
-            self.best_timer_medium,
-            self.best_timer_hard,
-            self.best_timer_custom,
-        )
-        self._fill_best_group(
-            best[GameMode.TIMER_BONUS],
-            self.best_bonus_easy,
-            self.best_bonus_medium,
-            self.best_bonus_hard,
-            self.best_bonus_custom,
-        )
-        self._fill_best_group(
-            best[GameMode.TASKS],
-            self.best_tasks_easy,
-            self.best_tasks_medium,
-            self.best_tasks_hard,
-            self.best_tasks_custom,
-        )
-
-    def _fill_best_group(
+    def _fill_best_label(
         self,
-        mode_best: dict[Difficulty, Session | None],
-        easy_lbl: Gtk.Label,
-        medium_lbl: Gtk.Label,
-        hard_lbl: Gtk.Label,
-        custom_lbl: Gtk.Label,
+        label: Gtk.Label,
+        row: Adw.ActionRow,
+        session: Session | None,
     ) -> None:
-        easy_lbl.set_label(self._format_best_session(mode_best[Difficulty.EASY]))
-        medium_lbl.set_label(self._format_best_session(mode_best[Difficulty.MEDIUM]))
-        hard_lbl.set_label(self._format_best_session(mode_best[Difficulty.HARD]))
-        custom_lbl.set_label(self._format_best_session(mode_best[Difficulty.CUSTOM]))
+        if session is None:
+            label.set_label("—")
+            row._session = None
+            row.set_activatable(False)
+        else:
+            label.set_label(self._format_session_summary(session))
+            row._session = session
+            row.set_activatable(True)
 
     def _populate_recent(self) -> None:
         self.recent_list.remove_all()
@@ -254,23 +298,21 @@ class NumoStatsWindow(Adw.Dialog, ErrorMixin):
         row.add_suffix(suffix_label)
         row._suffix_label = suffix_label
 
-        row.connect("activated", self._on_row_activated, s)
-
+        row._session = s
+        row.connect("activated", self._on_row_activated)
         return row
-
-    def _format_best_session(self, s: Session | None) -> str:
-        if s is None:
-            return "—"
-        return self._format_session_summary(s)
 
     def _format_session_summary(self, s: Session) -> str:
         count = clamp_counter(s.correct)
         acc = clamp_accuracy(s.accuracy) if s.accuracy is not None else "0"
-        prefix = f"{count} · {acc}% · "
         duration = format_duration(clamp_duration(s.elapsed_sec))
-        return prefix + duration
+        summary = f"{count} · {acc}% · {duration}"
+        return summary
 
-    def _on_row_activated(self, row: Adw.ActionRow, session: Session) -> None:
+    def _on_row_activated(self, row: Adw.ActionRow) -> None:
+        session: Session | None = getattr(row, "_session", None)
+        if session is None:
+            return
         dialog = NumoSessionDetailsDialog(session=session)
         dialog.present(self)
 
