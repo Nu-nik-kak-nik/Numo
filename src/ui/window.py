@@ -144,9 +144,19 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
 
     def _on_compact_apply(self, *args):
         self.expression_label.add_css_class("compact")
+        self.results_value_correct.add_css_class("compact")
+        self.results_value_wrong.add_css_class("compact")
+        self.results_value_accuracy.add_css_class("compact")
+        self.results_value_time.add_css_class("compact")
+        self.results_big_icon.add_css_class("compact")
 
     def _on_compact_unapply(self, *args):
         self.expression_label.remove_css_class("compact")
+        self.results_value_correct.remove_css_class("compact")
+        self.results_value_wrong.remove_css_class("compact")
+        self.results_value_accuracy.remove_css_class("compact")
+        self.results_value_time.remove_css_class("compact")
+        self.results_big_icon.remove_css_class("compact")
 
     def _on_key_pressed(self, controller, keyval, keycode, state):
         page = self.nav_view.get_visible_page()

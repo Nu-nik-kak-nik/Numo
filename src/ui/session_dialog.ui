@@ -179,6 +179,7 @@
                                 <property name="ellipsize">end</property>
                                 <property name="max-width-chars">10</property>
                                 <property name="width-chars">4</property>
+                                <property name="xalign">1</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -201,6 +202,7 @@
                                 <property name="ellipsize">end</property>
                                 <property name="max-width-chars">10</property>
                                 <property name="width-chars">4</property>
+                                <property name="xalign">1</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -223,6 +225,7 @@
                                 <property name="ellipsize">end</property>
                                 <property name="max-width-chars">10</property>
                                 <property name="width-chars">4</property>
+                                <property name="xalign">1</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -245,6 +248,7 @@
                                 <property name="ellipsize">end</property>
                                 <property name="max-width-chars">10</property>
                                 <property name="width-chars">4</property>
+                                <property name="xalign">1</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>
@@ -267,6 +271,7 @@
                                 <property name="ellipsize">end</property>
                                 <property name="max-width-chars">10</property>
                                 <property name="width-chars">4</property>
+                                <property name="xalign">1</property>
                                 <style>
                                   <class name="heading"/>
                                   <class name="numeric"/>

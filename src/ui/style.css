@@ -71,6 +71,10 @@ image.large-game-mode-icon {
   -gtk-icon-size: 5em;
 }
 
+image.large-game-mode-icon.compact {
+  -gtk-icon-size: 4.5em;
+}
+
 button.info-icon {
   -gtk-icon-size: 1em;
 }

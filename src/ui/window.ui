@@ -11,14 +11,22 @@
     <child>
       <object class="AdwBreakpoint" id="compact_breakpoint">
         <condition>max-width: 450sp</condition>
-        <setter object="mode_survival" property="title-lines">2</setter>
-        <setter object="mode_survival" property="subtitle-lines">2</setter>
-        <setter object="mode_timer" property="title-lines">2</setter>
-        <setter object="mode_timer" property="subtitle-lines">2</setter>
-        <setter object="mode_timer_bonus" property="title-lines">2</setter>
-        <setter object="mode_timer_bonus" property="subtitle-lines">2</setter>
-        <setter object="mode_tasks" property="title-lines">2</setter>
-        <setter object="mode_tasks" property="subtitle-lines">2</setter>
+        <setter object="results_clamp" property="margin-top">12</setter>
+        <setter object="results_clamp" property="margin-bottom">16</setter>
+        <setter object="results_clamp" property="margin-start">8</setter>
+        <setter object="results_clamp" property="margin-end">8</setter>
+
+        <setter object="results_root_box" property="spacing">12</setter>
+
+        <setter object="results_big_icon" property="margin-bottom">24</setter>
+
+        <setter object="results_values_wrap" property="child-spacing">24</setter>
+        <setter object="results_values_wrap" property="line-spacing">24</setter>
+
+        <setter object="results_meta_wrap" property="child-spacing">18</setter>
+        <setter object="results_meta_wrap" property="line-spacing">10</setter>
+
+        <setter object="task_stats_button" property="margin-top">4</setter>
       </object>
     </child>
     <property name="content">
@@ -44,7 +52,6 @@
                       </object>
                     </child>
                     <property name="content">
-
                       <object class="GtkScrolledWindow">
                         <property name="hscrollbar-policy">never</property>
                         <property name="vscrollbar-policy">automatic</property>
@@ -66,6 +73,8 @@
                                   <object class="AdwActionRow" id="mode_survival">
                                     <property name="title" translatable="yes">Survival</property>
                                     <property name="subtitle" translatable="yes">Solve until your lives run out</property>
+                                    <property name="title-lines">2</property>
+                                    <property name="subtitle-lines">2</property>
                                     <property name="activatable">True</property>
                                     <child type="prefix">
                                       <object class="GtkImage">
@@ -85,6 +94,8 @@
                                   <object class="AdwActionRow" id="mode_timer">
                                     <property name="title" translatable="yes">Timer</property>
                                     <property name="subtitle" translatable="yes">Solve as many as possible in a fixed time</property>
+                                    <property name="title-lines">2</property>
+                                    <property name="subtitle-lines">2</property>
                                     <property name="activatable">True</property>
                                     <child type="prefix">
                                       <object class="GtkImage">
@@ -104,6 +115,8 @@
                                   <object class="AdwActionRow" id="mode_timer_bonus">
                                     <property name="title" translatable="yes">Timer + Bonus</property>
                                     <property name="subtitle" translatable="yes">Earn extra seconds for every correct answer</property>
+                                    <property name="title-lines">2</property>
+                                    <property name="subtitle-lines">2</property>
                                     <property name="activatable">True</property>
                                     <child type="prefix">
                                       <object class="GtkImage">
@@ -123,6 +136,8 @@
                                   <object class="AdwActionRow" id="mode_tasks">
                                     <property name="title" translatable="yes">Task Count</property>
                                     <property name="subtitle" translatable="yes">Complete a set number of tasks</property>
+                                    <property name="title-lines">2</property>
+                                    <property name="subtitle-lines">2</property>
                                     <property name="activatable">True</property>
                                     <child type="prefix">
                                       <object class="GtkImage">
@@ -216,7 +231,7 @@
                                 <child>
                                   <object class="GtkBox">
                                     <property name="orientation">vertical</property>
-                                    <property name="spacing">28</property>
+                                    <property name="spacing">32</property>
                                     <property name="halign">center</property>
                                     <child>
                                       <object class="GtkLabel" id="expression_label">
@@ -308,15 +323,15 @@
                         <property name="vscrollbar-policy">automatic</property>
                         <property name="vexpand">True</property>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdwClamp" id="results_clamp">
                             <property name="maximum-size">600</property>
-                            <property name="margin-top">32</property>
+                            <property name="margin-top">48</property>
                             <property name="margin-bottom">32</property>
-                            <property name="margin-start">16</property>
-                            <property name="margin-end">16</property>
+                            <property name="margin-start">24</property>
+                            <property name="margin-end">24</property>
                             <property name="valign">center</property>
                             <property name="child">
-                              <object class="GtkBox">
+                              <object class="GtkBox" id="results_root_box">
                                 <property name="orientation">vertical</property>
                                 <property name="spacing">24</property>
                                 <property name="valign">center</property>
@@ -324,7 +339,7 @@
                                   <object class="GtkImage" id="results_big_icon">
                                     <property name="icon-name">input-gaming-symbolic</property>
                                     <property name="halign">center</property>
-                                    <property name="margin-bottom">12</property>
+                                    <property name="margin-bottom">32</property>
                                     <style>
                                       <class name="dim-label"/>
                                       <class name="large-game-mode-icon"/>
@@ -332,12 +347,12 @@
                                   </object>
                                 </child>
                                 <child>
-                                  <object class="AdwWrapBox">
+                                  <object class="AdwWrapBox" id="results_values_wrap">
                                     <property name="halign">center</property>
                                     <property name="align">0.5</property>
-                                    <property name="child-spacing">28</property>
-                                    <property name="line-spacing">24</property>
-                                    <property name="margin-bottom">6</property>
+                                    <property name="child-spacing">32</property>
+                                    <property name="line-spacing">32</property>
+                                    <property name="margin-bottom">12</property>
                                     <child>
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
@@ -427,7 +442,7 @@
                                         <child>
                                           <object class="GtkLabel">
                                             <property name="label" translatable="yes">Time</property>
-                                            <property name="halign">center</property>
+                                            <property name="xalign">0.5</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -438,7 +453,7 @@
                                 </child>
 
                                 <child>
-                                  <object class="AdwWrapBox">
+                                  <object class="AdwWrapBox" id="results_meta_wrap">
                                     <property name="halign">center</property>
                                     <property name="align">0.5</property>
                                     <property name="child-spacing">24</property>
@@ -460,6 +475,7 @@
                                         <child>
                                           <object class="GtkLabel" id="results_label_mode">
                                             <property name="label" translatable="yes">Survival</property>
+                                            <property name="ellipsize">end</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -482,6 +498,7 @@
                                         <child>
                                           <object class="GtkLabel" id="results_label_extra">
                                             <property name="label">—</property>
+                                            <property name="ellipsize">end</property>
                                             <style><class name="dim-label"/></style>
                                           </object>
                                         </child>
@@ -494,7 +511,7 @@
                                         <property name="spacing">8</property>
                                         <child>
                                           <object class="GtkImage" id="results_icon_difficulty">
-                                            <property name="icon-name">tree-circle-symbolic"</property>
+                                            <property name="icon-name">tree-circle-symbolic</property>
                                             <style>
                                               <class name="dim-label"/>
                                               <class name="results-meta-icon"/>
@@ -515,6 +532,7 @@
                                   <object class="GtkButton" id="task_stats_button">
                                     <property name="tooltip-text" translatable="yes">Statistics on Tasks</property>
                                     <property name="halign">center</property>
+                                    <property name="margin-top">8</property>
                                     <style>
                                       <class name="flat"/>
                                       <class name="dim-label"/>
