@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: numo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 21:42+0700\n"
-"PO-Revision-Date: 2026-11-27 18:43+0700\n"
+"POT-Creation-Date: 2026-12-06 17:19+0700\n"
+"PO-Revision-Date: 2026-12-06 17:57+0700\n"
 "Last-Translator: Nu_nik_kak_nik <\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: data/io.github.Nu_nik_kak_nik.Numo.desktop.in:2
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:7 src/ui/window.ui:6
-#: src/ui/window.ui:15
+#: src/ui/window.ui:30
 msgid "Numo"
 msgstr "Numo"
 
@@ -50,7 +50,8 @@ msgstr ""
 "Собирает данные по каждому заданию в ходе игровой сессии. Хранится пока "
 "пользователь не возвращается на главную."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:29 src/ui/settings.ui:48
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:29
+#: src/ui/session_dialog.ui:164 src/ui/settings.ui:48
 msgid "Lives"
 msgstr "Жизни"
 
@@ -74,7 +75,8 @@ msgstr "Начальное время для «Время + Бонус»"
 msgid "Starting time of the Timer + Bonus mode in seconds."
 msgstr "Начальное время режима «Время + Бонус» в секундах."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:50 src/ui/settings.ui:103
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:50
+#: src/ui/session_dialog.ui:230 src/ui/settings.ui:103
 msgid "Bonus per correct answer"
 msgstr "Бонус за правильный ответ"
 
@@ -399,43 +401,55 @@ msgstr "Экран статистики пользователя"
 msgid "Game modes and difficulty settings screen"
 msgstr "Экран настроек режимов игры и сложности"
 
-#: src/core/ui_constants.py:60
+#: src/core/ui_constants.py:91
 msgid "Unable to read statistics"
 msgstr "Не удалось прочитать статистику"
 
-#: src/core/ui_constants.py:61
+#: src/core/ui_constants.py:92
 msgid "Reset statistics — file is corrupted"
 msgstr "Статистика сброшена — файл повреждён"
 
-#: src/core/ui_constants.py:62
+#: src/core/ui_constants.py:93
 msgid "Statistics reset — invalid structure"
 msgstr "Статистика сброшена — неправильная структура файла"
 
-#: src/core/ui_constants.py:63
+#: src/core/ui_constants.py:94
 msgid "Failed to create the statistics folder"
 msgstr "Не удалось создать папку статистики"
 
-#: src/core/ui_constants.py:64
+#: src/core/ui_constants.py:95
 msgid "Unable to save statistics"
 msgstr "Не удалось сохранить статистику"
 
-#: src/core/ui_constants.py:65
+#: src/core/ui_constants.py:96
 msgid "Unable to export statistics"
 msgstr "Не удалось экспортировать статистику"
 
-#: src/core/ui_constants.py:66
+#: src/core/ui_constants.py:97
 msgid "Failed to read the import file"
 msgstr "Не удалось прочитать файл импорта"
 
-#: src/core/ui_constants.py:67
+#: src/core/ui_constants.py:98
 msgid "The import file is not valid JSON"
 msgstr "Некорректный JSON файла импорта"
 
-#: src/core/ui_constants.py:68
+#: src/core/ui_constants.py:99
 msgid "The import file has an invalid structure"
 msgstr "Некорректная структура файла импорта"
 
-#: src/core/ui_constants.py:70
+#: src/core/ui_constants.py:100
+msgid "Failed to create the statistics file"
+msgstr "Не удалось создать файл статистики"
+
+#: src/core/ui_constants.py:101
+msgid "Session contains a field with invalid type"
+msgstr "Сессия содержит поле с недопустимым типом"
+
+#: src/core/ui_constants.py:102
+msgid "Session contains a negative value"
+msgstr "Сессия содержит отрицательное значение"
+
+#: src/core/ui_constants.py:104
 msgid "An unknown statistics error occurred"
 msgstr "Неизвестная ошибка статистики"
 
@@ -447,13 +461,69 @@ msgstr "Nu-nik-kak-nik https://github.com/Nu-nik-kak-nik"
 msgid "Code author"
 msgstr "Автор кода"
 
-#: src/ui/error_dialog.ui:6 src/ui/error_dialog.ui:33 src/ui/error_dialog.ui:67
+#: src/ui/error_dialog.ui:6 src/ui/error_dialog.ui:35 src/ui/error_dialog.ui:69
 msgid "Error details"
 msgstr "Сведения об ошибке"
 
-#: src/ui/error_dialog.ui:39
+#: src/ui/error_dialog.ui:41
 msgid "Copy"
 msgstr "Копировать"
+
+#: src/ui/session_dialog.ui:6
+msgid "Session Details"
+msgstr "Детали игры"
+
+#: src/ui/session_dialog.ui:27 src/ui/statistics.ui:29
+msgid "Overview"
+msgstr "Обзор"
+
+#: src/ui/session_dialog.ui:30
+msgid "Mode"
+msgstr "Режим"
+
+#: src/ui/session_dialog.ui:46 src/ui/settings.ui:16
+msgid "Difficulty"
+msgstr "Уровень сложности"
+
+#: src/ui/session_dialog.ui:61
+msgid "Date"
+msgstr "Дата"
+
+#: src/ui/session_dialog.ui:81
+msgid "Results"
+msgstr "Результаты"
+
+#: src/ui/session_dialog.ui:84 src/ui/statistics.ui:93
+msgid "Time played"
+msgstr "Время в игре"
+
+#: src/ui/session_dialog.ui:103
+msgid "Solved"
+msgstr "Решено"
+
+#: src/ui/session_dialog.ui:122
+msgid "Failed"
+msgstr "Провалено"
+
+#: src/ui/session_dialog.ui:141
+msgid "Accuracy"
+msgstr "Точность"
+
+#: src/ui/session_dialog.ui:161
+msgid "Mode Settings"
+msgstr "Настройки режима"
+
+#: src/ui/session_dialog.ui:186 src/ui/settings.ui:69
+msgid "Duration"
+msgstr "Длительность"
+
+#: src/ui/session_dialog.ui:208 src/ui/settings.ui:89
+msgid "Initial time"
+msgstr "Начальное время"
+
+#: src/ui/session_dialog.ui:252
+msgid "Target tasks"
+msgstr "Количество задач"
 
 #: src/ui/settings.py:224
 msgid "At least one operation must be enabled"
@@ -479,7 +549,7 @@ msgstr ""
 "- Минимальный диапазон значений пять чисел (например, 1–5).\n"
 "- Хотя бы одна операция должна быть включена."
 
-#: src/ui/settings.py:253
+#: src/ui/settings.py:253 src/utils/toast_builder.py:40
 msgid "Close"
 msgstr "Закрыть"
 
@@ -491,7 +561,7 @@ msgstr "Сбросить пользовательскую сложность?"
 msgid "All ranges and operations will be reset to the Medium preset."
 msgstr "Все диапазоны и операции сбросятся к среднему уровню."
 
-#: src/ui/settings.py:263 src/ui/statistics.py:225 src/ui/window.py:388
+#: src/ui/settings.py:263 src/ui/statistics.py:282 src/ui/window.py:408
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -515,27 +585,23 @@ msgstr "Настройки"
 msgid "General"
 msgstr "Общие"
 
-#: src/ui/settings.ui:16
-msgid "Difficulty"
-msgstr "Уровень сложности"
-
-#: src/ui/settings.ui:20 src/ui/statistics.ui:167 src/ui/statistics.ui:223
-#: src/ui/statistics.ui:279 src/ui/statistics.ui:335
+#: src/ui/settings.ui:20 src/ui/statistics.ui:166 src/ui/statistics.ui:225
+#: src/ui/statistics.ui:284 src/ui/statistics.ui:343
 msgid "Easy"
 msgstr "Лёгкий"
 
-#: src/ui/settings.ui:21 src/ui/statistics.ui:178 src/ui/statistics.ui:234
-#: src/ui/statistics.ui:290 src/ui/statistics.ui:346 src/ui/window.ui:479
+#: src/ui/settings.ui:21 src/ui/statistics.ui:178 src/ui/statistics.ui:237
+#: src/ui/statistics.ui:296 src/ui/statistics.ui:355 src/ui/window.ui:506
 msgid "Medium"
 msgstr "Средний"
 
-#: src/ui/settings.ui:22 src/ui/statistics.ui:189 src/ui/statistics.ui:245
-#: src/ui/statistics.ui:301 src/ui/statistics.ui:357
+#: src/ui/settings.ui:22 src/ui/statistics.ui:190 src/ui/statistics.ui:249
+#: src/ui/statistics.ui:308 src/ui/statistics.ui:367
 msgid "Hard"
 msgstr "Сложный"
 
-#: src/ui/settings.ui:23 src/ui/statistics.ui:200 src/ui/statistics.ui:256
-#: src/ui/statistics.ui:312 src/ui/statistics.ui:368
+#: src/ui/settings.ui:23 src/ui/statistics.ui:202 src/ui/statistics.ui:261
+#: src/ui/statistics.ui:320 src/ui/statistics.ui:379
 msgid "Custom"
 msgstr "Пользовательский"
 
@@ -559,10 +625,6 @@ msgstr "Допустимо ошибок"
 msgid "Timer Mode"
 msgstr "Режим «На время»"
 
-#: src/ui/settings.ui:69
-msgid "Duration"
-msgstr "Длительность"
-
 #: src/ui/settings.ui:70
 msgid "Minutes"
 msgstr "Минуты"
@@ -570,10 +632,6 @@ msgstr "Минуты"
 #: src/ui/settings.ui:86
 msgid "Timer + Bonus Mode"
 msgstr "Режим «Время + Бонус»"
-
-#: src/ui/settings.ui:89
-msgid "Initial time"
-msgstr "Начальное время"
 
 #: src/ui/settings.ui:90 src/ui/settings.ui:104
 msgid "Seconds"
@@ -587,7 +645,7 @@ msgstr "Режим «На количество»"
 msgid "Number of tasks"
 msgstr "Количество задач"
 
-#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:527
+#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:556
 msgid "Statistics"
 msgstr "Статистика"
 
@@ -651,74 +709,74 @@ msgstr "mod"
 msgid "Reset to default"
 msgstr "Сбросить"
 
-#: src/ui/shortcuts_dialog.ui:8
+#: src/ui/shortcuts_dialog.ui:10
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Общие"
 
-#: src/ui/shortcuts_dialog.ui:11
+#: src/ui/shortcuts_dialog.ui:13
 msgctxt "shortcut window"
 msgid "Preferences"
 msgstr "Настройки"
 
-#: src/ui/shortcuts_dialog.ui:17
+#: src/ui/shortcuts_dialog.ui:19
 msgctxt "shortcut window"
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/ui/shortcuts_dialog.ui:23
+#: src/ui/shortcuts_dialog.ui:25
 msgctxt "shortcut window"
 msgid "Show Shortcuts"
 msgstr "Показать сочетание клавиш"
 
-#: src/ui/shortcuts_dialog.ui:29
+#: src/ui/shortcuts_dialog.ui:31
 msgctxt "shortcut window"
 msgid "About Numo"
 msgstr "О Numo"
 
-#: src/ui/shortcuts_dialog.ui:35
+#: src/ui/shortcuts_dialog.ui:37
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Выход"
 
-#: src/ui/shortcuts_dialog.ui:43
+#: src/ui/shortcuts_dialog.ui:45
 msgctxt "shortcut window"
 msgid "During game"
 msgstr "Во время игры"
 
-#: src/ui/shortcuts_dialog.ui:46
+#: src/ui/shortcuts_dialog.ui:48
 msgctxt "shortcut window"
 msgid "Submit answer"
 msgstr "Проверить ответ"
 
-#: src/ui/shortcuts_dialog.ui:52
+#: src/ui/shortcuts_dialog.ui:54
 msgctxt "shortcut window"
 msgid "Quit the game"
 msgstr "Выйти из игры"
 
-#: src/ui/shortcuts_dialog.ui:60
+#: src/ui/shortcuts_dialog.ui:62
 msgctxt "shortcut window"
 msgid "On results screen"
 msgstr "На экране результатов"
 
-#: src/ui/shortcuts_dialog.ui:63
+#: src/ui/shortcuts_dialog.ui:65
 msgctxt "shortcut window"
 msgid "Return to home"
 msgstr "Вернуться на главный экран"
 
-#: src/ui/statistics.py:171
+#: src/ui/statistics.py:212
 msgid "No sessions yet"
 msgstr "Пока нет матчей"
 
-#: src/ui/statistics.py:172
+#: src/ui/statistics.py:213
 msgid "Play a game to see statistics here"
 msgstr "Сыграйте в игру, чтобы увидеть статистику"
 
-#: src/ui/statistics.py:183
+#: src/ui/statistics.py:225
 msgid "No more sessions"
 msgstr "Больше игр нет"
 
-#: src/ui/statistics.py:185
+#: src/ui/statistics.py:227
 #, python-format
 msgid "You have fewer than %(limit)d recorded session"
 msgid_plural "You have fewer than %(limit)d recorded sessions"
@@ -726,63 +784,55 @@ msgstr[0] "Вы сыграли меньше %(limit)d раза"
 msgstr[1] "Вы сыграли меньше %(limit)d раз"
 msgstr[2] "Вы сыграли меньше %(limit)d раз"
 
-#: src/ui/statistics.py:222
+#: src/ui/statistics.py:279
 msgid "Delete all statistics?"
 msgstr "Удалить всю статистику?"
 
-#: src/ui/statistics.py:223
+#: src/ui/statistics.py:280
 msgid "This action cannot be undone."
 msgstr "Это действие нельзя отменить."
 
-#: src/ui/statistics.py:226
+#: src/ui/statistics.py:283
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/ui/statistics.py:246 src/ui/statistics.ui:401
+#: src/ui/statistics.py:303 src/ui/statistics.ui:411
 msgid "Export statistics"
 msgstr "Экспорт статистики"
 
-#: src/ui/statistics.py:257
+#: src/ui/statistics.py:314
 msgid "Statistics exported"
 msgstr "Статистика экспортирована"
 
-#: src/ui/statistics.py:263 src/ui/statistics.ui:408
+#: src/ui/statistics.py:320 src/ui/statistics.ui:417
 msgid "Import statistics"
 msgstr "Импорт статистики"
 
-#: src/ui/statistics.py:273
+#: src/ui/statistics.py:330
 msgid "Statistics imported"
 msgstr "Статистика импортирована"
 
-#: src/ui/statistics.py:306
+#: src/ui/statistics.py:367
 msgid "JSON files"
 msgstr "JSON файл"
 
-#: src/ui/statistics.ui:23
-msgid "Overview"
-msgstr "Обзор"
-
-#: src/ui/statistics.ui:27
+#: src/ui/statistics.ui:33
 msgid "Sessions played"
 msgstr "Игр сыграно"
 
-#: src/ui/statistics.ui:48
+#: src/ui/statistics.ui:53
 msgid "Tasks solved"
 msgstr "Решено"
 
-#: src/ui/statistics.ui:69
+#: src/ui/statistics.ui:73
 msgid "Tasks failed"
-msgstr "Ошибок"
+msgstr "Провалено"
 
-#: src/ui/statistics.ui:90
-msgid "Time played"
-msgstr "Время в игре"
-
-#: src/ui/statistics.ui:111
+#: src/ui/statistics.ui:113
 msgid "Avg solve time"
 msgstr "Время на задачу"
 
-#: src/ui/statistics.ui:132
+#: src/ui/statistics.ui:133
 msgid "Overall accuracy"
 msgstr "Общая точность"
 
@@ -790,64 +840,59 @@ msgstr "Общая точность"
 msgid "Best results"
 msgstr "Лучшие результаты"
 
-#: src/ui/statistics.ui:158 src/ui/window.ui:45 src/ui/window.ui:433
+#: src/ui/statistics.ui:157 src/ui/window.ui:67 src/ui/window.ui:462
 msgid "Survival"
 msgstr "Выживание"
 
-#: src/ui/statistics.ui:214 src/ui/window.ui:64
+#: src/ui/statistics.ui:216 src/ui/window.ui:86
 msgid "Timer"
 msgstr "На время"
 
-#: src/ui/statistics.ui:270 src/ui/window.ui:83
+#: src/ui/statistics.ui:275 src/ui/window.ui:105
 msgid "Timer + Bonus"
 msgstr "Время + Бонус"
 
-#: src/ui/statistics.ui:326 src/ui/window.ui:102
+#: src/ui/statistics.ui:334 src/ui/window.ui:124
 msgid "Task Count"
 msgstr "На количество"
 
-#: src/ui/statistics.ui:384
+#: src/ui/statistics.ui:395
 msgid "Recent sessions"
 msgstr "Последние игры"
 
-#: src/ui/statistics.ui:397
+#: src/ui/statistics.ui:407
 msgid "Data"
 msgstr "Данные"
 
-#: src/ui/statistics.ui:415
+#: src/ui/statistics.ui:423
 msgid "Delete all statistics"
 msgstr "Удалить всю статистику"
 
-#: src/ui/task_dialog.py:35
+#: src/ui/task_dialog.py:36
 msgid "Record limit reached"
 msgstr "Достигнут лимит записей"
 
-#: src/ui/task_dialog.py:66
-#, python-format
-msgid "%(time_seconds)d s"
-msgstr "%(time_seconds)d с"
-
-#: src/ui/task_dialog.py:94 src/ui/task_dialog.ui:111
+#: src/ui/task_dialog.py:95 src/ui/task_dialog.ui:120
 msgid "Nothing to Show"
 msgstr "Нечего показывать"
 
-#: src/ui/task_dialog.py:95 src/ui/task_dialog.ui:112
+#: src/ui/task_dialog.py:96 src/ui/task_dialog.ui:121
 msgid "Select at least one filter to see your tasks."
 msgstr "Выберите хотя бы один критерий, для просмотра ваших задач."
 
-#: src/ui/task_dialog.py:109
+#: src/ui/task_dialog.py:110
 msgid "No Correct Answers"
 msgstr "Нет правильных ответов"
 
-#: src/ui/task_dialog.py:110
+#: src/ui/task_dialog.py:111
 msgid "You answered every task incorrectly."
 msgstr "Вы ответили на все задания неправильно."
 
-#: src/ui/task_dialog.py:114
+#: src/ui/task_dialog.py:115
 msgid "No Wrong Answers"
 msgstr "Нет неправильных ответов"
 
-#: src/ui/task_dialog.py:115
+#: src/ui/task_dialog.py:116
 msgid "You didn't make any mistakes."
 msgstr "Вы решили всё правильно."
 
@@ -855,44 +900,148 @@ msgstr "Вы решили всё правильно."
 msgid "Statistics on tasks"
 msgstr "Статистика по задачам"
 
-#: src/ui/task_dialog.ui:35
+#: src/ui/task_dialog.ui:44
 msgid "Show correct answers"
 msgstr "Показать правильные ответы"
 
-#: src/ui/task_dialog.ui:49 src/ui/window.ui:321
+#: src/ui/task_dialog.ui:58 src/ui/window.ui:357
 msgid "Correct"
 msgstr "Правильно"
 
-#: src/ui/task_dialog.ui:59
+#: src/ui/task_dialog.ui:68
 msgid "Show wrong answers"
 msgstr "Показать неправильные ответы"
 
-#: src/ui/task_dialog.ui:73 src/ui/window.ui:347
+#: src/ui/task_dialog.ui:82 src/ui/window.ui:381
 msgid "Wrong"
 msgstr "Неверно"
 
-#: src/ui/window.py:191
+#: src/ui/window.py:213
 msgid "No active game"
 msgstr "Нет активной игры"
 
-#: src/ui/window.py:194
+#: src/ui/window.py:216
 msgid "The game is already over"
 msgstr "Игра уже окончена"
 
-#: src/ui/window.py:199
+#: src/ui/window.py:221
 msgid "Please enter an answer"
 msgstr "Пожалуйста, введите ответ"
 
-#: src/ui/window.py:206
+#: src/ui/window.py:228
 msgid "Please enter a integer"
 msgstr "Пожалуйста, введите целое число"
 
-#: src/ui/window.py:239
-#, python-format
-msgid "%(bonus)d s"
-msgstr "%(bonus)d с"
+#: src/ui/window.py:405
+msgid "Interrupt the game?"
+msgstr "Выйти из игры"
 
-#: src/ui/window.py:348
+#: src/ui/window.py:406
+msgid "Your progress will not be saved."
+msgstr "Текущий прогресс не будет сохранён."
+
+#: src/ui/window.py:409
+msgid "Interrupt"
+msgstr "Выйти"
+
+#: src/ui/window.ui:40
+msgid "Main Menu"
+msgstr "Главное меню"
+
+#: src/ui/window.ui:68
+msgid "Solve until your lives run out"
+msgstr "Решайте задачи, пока не закончатся жизни"
+
+#: src/ui/window.ui:87
+msgid "Solve as many as possible in a fixed time"
+msgstr "Выполните как можно больше задач за фиксированное время"
+
+#: src/ui/window.ui:106
+msgid "Earn extra seconds for every correct answer"
+msgstr "За правильный ответ вы получаете дополнительное время"
+
+#: src/ui/window.ui:125
+msgid "Complete a set number of tasks"
+msgstr "Выполнить заданное количество задач"
+
+#: src/ui/window.ui:154
+msgid "Game"
+msgstr "Игра"
+
+#: src/ui/window.ui:165
+msgid "Back"
+msgstr "Выйти"
+
+#: src/ui/window.ui:252
+msgid "Submit"
+msgstr "Проверить"
+
+#: src/ui/window.ui:278
+msgid "Game Over"
+msgstr "Конец игры"
+
+#: src/ui/window.ui:295
+msgid "Continue"
+msgstr "Продолжить"
+
+#: src/ui/window.ui:405
+msgid "Accuracy (%)"
+msgstr "Точность (%)"
+
+#: src/ui/window.ui:429
+msgid "Time"
+msgstr "Время"
+
+#: src/ui/window.ui:516
+msgid "Statistics on Tasks"
+msgstr "Статистика по задачам"
+
+#: src/ui/window.ui:525
+msgid "Task Details"
+msgstr "Детали задач"
+
+#: src/ui/window.ui:552
+msgid "Preferences"
+msgstr "Настройки"
+
+#: src/ui/window.ui:560
+msgid "About Numo"
+msgstr "О Numo"
+
+#: src/ui/window.ui:564
+msgid "Keyboard Shortcuts"
+msgstr "Сочетания клавиш"
+
+#: src/utils/formatting.py:36
+msgid "In the future"
+msgstr "В будущем"
+
+#: src/utils/formatting.py:39
+#, python-format
+msgid "Today %s"
+msgstr "Сегодня %s"
+
+#: src/utils/formatting.py:42
+#, python-format
+msgid "Yesterday %s"
+msgstr "Вчера %s"
+
+#: src/utils/formatting.py:63
+#, python-format
+msgid "%(seconds)s s"
+msgstr "%(seconds)s с"
+
+#: src/utils/formatting.py:67
+#, python-format
+msgid "%(minutes)d min"
+msgstr "%(minutes)d мин"
+
+#: src/utils/formatting.py:71
+#, python-format
+msgid "%(initial)d s + %(bonus)d s"
+msgstr "%(initial)d с + %(bonus)d с"
+
+#: src/utils/formatting.py:75
 #, python-format
 msgid "%(count)d life"
 msgid_plural "%(count)d lives"
@@ -900,17 +1049,7 @@ msgstr[0] "%(count)d жизнь"
 msgstr[1] "%(count)d жизни"
 msgstr[2] "%(count)d жизней"
 
-#: src/ui/window.py:352
-#, python-format
-msgid "%(minutes)d min"
-msgstr "%(minutes)d мин"
-
-#: src/ui/window.py:356
-#, python-format
-msgid "%(initial)d s + %(bonus)d s"
-msgstr "%(initial)d с + %(bonus)d с"
-
-#: src/ui/window.py:364
+#: src/utils/formatting.py:79
 #, python-format
 msgid "%(count)d task"
 msgid_plural "%(count)d tasks"
@@ -918,95 +1057,13 @@ msgstr[0] "%(count)d задача"
 msgstr[1] "%(count)d задачи"
 msgstr[2] "%(count)d задач"
 
-#: src/ui/window.py:385
-msgid "Interrupt the game?"
-msgstr "Выйти из игры"
+#: src/utils/toast_builder.py:23
+msgid "Details"
+msgstr "Детали"
 
-#: src/ui/window.py:386
-msgid "Your progress will not be saved."
-msgstr "Текущий прогресс не будет сохранён."
-
-#: src/ui/window.py:389
-msgid "Interrupt"
-msgstr "Выйти"
-
-#: src/ui/window.ui:25
-msgid "Main Menu"
-msgstr "Главное меню"
-
-#: src/ui/window.ui:46
-msgid "Solve until your lives run out"
-msgstr "Решайте задачи, пока не закончатся жизни"
-
-#: src/ui/window.ui:65
-msgid "Solve as many as possible in a fixed time"
-msgstr "Выполните как можно больше задач за фиксированное время"
-
-#: src/ui/window.ui:84
-msgid "Earn extra seconds for every correct answer"
-msgstr "За правильный ответ вы получаете дополнительное время"
-
-#: src/ui/window.ui:103
-msgid "Complete a set number of tasks"
-msgstr "Выполнить заданное количество задач"
-
-#: src/ui/window.ui:130
-msgid "Game"
-msgstr "Игра"
-
-#: src/ui/window.ui:141
-msgid "Back"
-msgstr "Выйти"
-
-#: src/ui/window.ui:218
-msgid "Submit"
-msgstr "Проверить"
-
-#: src/ui/window.ui:240
-msgid "Game Over"
-msgstr "Конец игры"
-
-#: src/ui/window.ui:257
-msgid "Continue"
-msgstr "Продолжить"
-
-#: src/ui/window.ui:373
-msgid "Accuracy (%)"
-msgstr "Точность (%)"
-
-#: src/ui/window.ui:399
-msgid "Time"
-msgstr "Время"
-
-#: src/ui/window.ui:489
-msgid "Statistics on Tasks"
-msgstr "Статистика по задачам"
-
-#: src/ui/window.ui:499
-msgid "Task Details"
-msgstr "Детали задач"
-
-#: src/ui/window.ui:523
-msgid "Preferences"
-msgstr "Настройки"
-
-#: src/ui/window.ui:531
-msgid "About Numo"
-msgstr "О Numo"
-
-#: src/ui/window.ui:535
-msgid "Keyboard Shortcuts"
-msgstr "Сочетания клавиш"
-
-#: src/utils/formatting.py:29
 #, python-format
-msgid "Today %s"
-msgstr "Сегодня %s"
-
-#: src/utils/formatting.py:32
-#, python-format
-msgid "Yesterday %s"
-msgstr "Вчера %s"
+#~ msgid "%(bonus)d s"
+#~ msgstr "%(bonus)d с"
 
 #~ msgid "Custom difficulty settings"
 #~ msgstr "Настройки пользовательской сложности"

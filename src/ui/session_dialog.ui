@@ -35,6 +35,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="mode_label">
+                                <property name="ellipsize">end</property>
+                                <property name="width-chars">8</property>
+                                <property name="xalign">1</property>
                                 <style><class name="heading"/></style>
                               </object>
                             </child>
@@ -51,6 +54,9 @@
                             </child>
                             <child type="suffix">
                               <object class="GtkLabel" id="difficulty_label">
+                                <property name="ellipsize">end</property>
+                                <property name="width-chars">8</property>
+                                <property name="xalign">1</property>
                                 <style><class name="heading"/></style>
                               </object>
                             </child>

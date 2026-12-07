@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 01:24+0700\n"
+"POT-Creation-Date: 2026-12-06 17:19+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,8 @@ msgid ""
 "user return to the main screen."
 msgstr ""
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:29 src/ui/settings.ui:48
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:29
+#: src/ui/session_dialog.ui:164 src/ui/settings.ui:48
 msgid "Lives"
 msgstr ""
 
@@ -70,7 +71,8 @@ msgstr ""
 msgid "Starting time of the Timer + Bonus mode in seconds."
 msgstr ""
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:50 src/ui/settings.ui:103
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:50
+#: src/ui/session_dialog.ui:230 src/ui/settings.ui:103
 msgid "Bonus per correct answer"
 msgstr ""
 
@@ -429,6 +431,62 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+#: src/ui/session_dialog.ui:6
+msgid "Session Details"
+msgstr ""
+
+#: src/ui/session_dialog.ui:27 src/ui/statistics.ui:29
+msgid "Overview"
+msgstr ""
+
+#: src/ui/session_dialog.ui:30
+msgid "Mode"
+msgstr ""
+
+#: src/ui/session_dialog.ui:46 src/ui/settings.ui:16
+msgid "Difficulty"
+msgstr ""
+
+#: src/ui/session_dialog.ui:61
+msgid "Date"
+msgstr ""
+
+#: src/ui/session_dialog.ui:81
+msgid "Results"
+msgstr ""
+
+#: src/ui/session_dialog.ui:84 src/ui/statistics.ui:93
+msgid "Time played"
+msgstr ""
+
+#: src/ui/session_dialog.ui:103
+msgid "Solved"
+msgstr ""
+
+#: src/ui/session_dialog.ui:122
+msgid "Failed"
+msgstr ""
+
+#: src/ui/session_dialog.ui:141
+msgid "Accuracy"
+msgstr ""
+
+#: src/ui/session_dialog.ui:161
+msgid "Mode Settings"
+msgstr ""
+
+#: src/ui/session_dialog.ui:186 src/ui/settings.ui:69
+msgid "Duration"
+msgstr ""
+
+#: src/ui/session_dialog.ui:208 src/ui/settings.ui:89
+msgid "Initial time"
+msgstr ""
+
+#: src/ui/session_dialog.ui:252
+msgid "Target tasks"
+msgstr ""
+
 #: src/ui/settings.py:224
 msgid "At least one operation must be enabled"
 msgstr ""
@@ -483,10 +541,6 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/ui/settings.ui:16
-msgid "Difficulty"
-msgstr ""
-
 #: src/ui/settings.ui:20 src/ui/statistics.ui:166 src/ui/statistics.ui:225
 #: src/ui/statistics.ui:284 src/ui/statistics.ui:343
 msgid "Easy"
@@ -527,20 +581,12 @@ msgstr ""
 msgid "Timer Mode"
 msgstr ""
 
-#: src/ui/settings.ui:69
-msgid "Duration"
-msgstr ""
-
 #: src/ui/settings.ui:70
 msgid "Minutes"
 msgstr ""
 
 #: src/ui/settings.ui:86
 msgid "Timer + Bonus Mode"
-msgstr ""
-
-#: src/ui/settings.ui:89
-msgid "Initial time"
 msgstr ""
 
 #: src/ui/settings.ui:90 src/ui/settings.ui:104
@@ -724,10 +770,6 @@ msgstr ""
 msgid "JSON files"
 msgstr ""
 
-#: src/ui/statistics.ui:29
-msgid "Overview"
-msgstr ""
-
 #: src/ui/statistics.ui:33
 msgid "Sessions played"
 msgstr ""
@@ -738,10 +780,6 @@ msgstr ""
 
 #: src/ui/statistics.ui:73
 msgid "Tasks failed"
-msgstr ""
-
-#: src/ui/statistics.ui:93
-msgid "Time played"
 msgstr ""
 
 #: src/ui/statistics.ui:113

@@ -74,7 +74,7 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
             (self.custom_mod_min, self.custom_mod_max, "mod"),
         )
 
-        self._expand_operation = {
+        self._expand_operation: dict[Adw.ExpanderRow, str] = {
             self.custom_add: "custom-add-enabled",
             self.custom_sub: "custom-sub-enabled",
             self.custom_mul: "custom-mul-enabled",
@@ -142,23 +142,25 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
             self.custom_sub_non_negative.set_active(False)
 
     def _on_sub_min_changed_for_switch(self, _row, _pspec) -> None:
+        if self._updating_ranges:
+            return
         self._sync_non_negative_switch()
 
     def _connect_buttons(self) -> None:
         self.custom_help_button.connect("clicked", self._on_custom_help_clicked)
         self.custom_reset_row.connect("activated", self._on_custom_reset_activated)
 
-    def _sync_difficulty_from_settings(self):
+    def _sync_difficulty_from_settings(self) -> None:
         nick = self._gio.get_string("difficulty")
         index = DIFF_ORDER.index(nick) if nick in DIFF_ORDER else 0
         self.difficulty_row.set_selected(index)
 
-    def _on_difficulty_changed(self, row, _pspec):
+    def _on_difficulty_changed(self, row, _pspec) -> None:
         index = row.get_selected()
         if 0 <= index < len(DIFF_ORDER):
             self._gio.set_string("difficulty", DIFF_ORDER[index])
 
-    def _on_difficulty_settings_changed(self, _settings, _key):
+    def _on_difficulty_settings_changed(self, _settings, _key) -> None:
         self._sync_difficulty_from_settings()
 
     def _apply_range_constraints(self, min_row: Adw.SpinRow, max_row: Adw.SpinRow) -> None:
@@ -230,7 +232,7 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
         self._reverting_toggle = False
         return GLib.SOURCE_REMOVE
 
-    def _on_custom_help_clicked(self, _button) -> None:
+    def _on_custom_help_clicked(self, _button: Gtk.Button) -> None:
         dialog = Adw.AlertDialog(heading=_("About custom difficulty"))
 
         label = Gtk.Label(
@@ -255,7 +257,7 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
         dialog.set_close_response("close")
         dialog.present(self)
 
-    def _on_custom_reset_activated(self, _row) -> None:
+    def _on_custom_reset_activated(self, _row: Adw.ActionRow) -> None:
         dialog = Adw.AlertDialog(
             heading=_("Reset custom difficulty?"),
             body=_("All ranges and operations will be reset to the Medium preset."),
@@ -276,7 +278,7 @@ class NumoSettingsWindow(Adw.PreferencesDialog, ErrorMixin):
         self._settings.reset_custom_to_medium()
         self.show_toast(_("Custom difficulty reset to Medium"), 1)
 
-    def _on_custom_settings_changed(self, _settings, key: str) -> None:
+    def _on_custom_settings_changed(self, _settings: Gio.Settings, key: str) -> None:
         if not key.startswith("custom-"):
             return
         if self._reverting_toggle or self._updating_ranges:
