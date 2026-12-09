@@ -8,6 +8,30 @@
   </enum>
 
   <schema id="io.github.Nu_nik_kak_nik.Numo" path="/io/github/Nu_nik_kak_nik/Numo/">
+    <key name="window-width" type="i">
+      <default>800</default>
+      <summary>Default window width</summary>
+      <description>The width of the application window.</description>
+    </key>
+
+    <key name="window-height" type="i">
+      <default>650</default>
+      <summary>Default window height</summary>
+      <description>The height of the application window.</description>
+    </key>
+
+    <key name="window-maximized" type="b">
+    <default>false</default>
+    <summary>Window maximized</summary>
+    <description>Whether the application window is maximized.</description>
+  </key>
+
+  <key name="window-fullscreen" type="b">
+    <default>false</default>
+    <summary>Window fullscreen</summary>
+    <description>Whether the application window is fullscreen.</description>
+  </key>
+
     <key name="difficulty" enum="io.github.Nu_nik_kak_nik.Numo.Difficulty">
       <default>'medium'</default>
       <summary>Default difficulty</summary>

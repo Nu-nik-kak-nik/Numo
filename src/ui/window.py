@@ -20,10 +20,11 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
+gi.require_version("Gio", "2.0")
 
 from gettext import gettext as _
 
-from gi.repository import Adw, Gtk, GLib, Gdk
+from gi.repository import Adw, Gtk, Gio, GLib, Gdk
 
 from numo.core.core_settings import (
     GameMode,
@@ -119,10 +120,30 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self._connect_signals()
 
     def _connect_signals(self) -> None:
+        self._bind_size_window()
         self._connect_home_signals()
         self._connect_game_signals()
+        self._connect_key_controller()
         self._connect_results_signals()
         self._connect_layout_signals()
+
+    def _bind_size_window(self) -> None:
+        self._settings.settings.bind(
+            "window-width", self, "default-width",
+            Gio.SettingsBindFlags.DEFAULT,
+        )
+        self._settings.settings.bind(
+            "window-height", self, "default-height",
+            Gio.SettingsBindFlags.DEFAULT,
+        )
+        self._settings.settings.bind(
+            "window-maximized", self, "maximized",
+            Gio.SettingsBindFlags.DEFAULT,
+        )
+        self._settings.settings.bind(
+            "window-fullscreen", self, "fullscreened",
+            Gio.SettingsBindFlags.DEFAULT,
+        )
 
     def _connect_home_signals(self) -> None:
         self.mode_survival.connect("activated", lambda *_: self._start_game(GameMode.SURVIVAL))
@@ -136,6 +157,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self.answer_entry.connect("activate", self._on_answer_activated)
         self.answer_entry.set_max_length(MAX_LENGHT_ANSWER)
 
+    def _connect_key_controller(self) -> None:
         self._key_controller = Gtk.EventControllerKey.new()
         self._key_controller.connect("key-pressed", self._on_key_pressed)
         self.add_controller(self._key_controller)

@@ -28,12 +28,12 @@ class NumoErrorDialog(Adw.Dialog, ToastMixin):
         self._populate(short_message)
         self._connect_signals()
 
+    def _connect_signals(self) -> None:
+        self.copy_button.connect("clicked", self._on_copy_clicked)
+
     def _populate(self, short_message: str) -> None:
         self.message_label.set_label(short_message)
         self.details_view.get_buffer().set_text(self._details)
-
-    def _connect_signals(self) -> None:
-        self.copy_button.connect("clicked", self._on_copy_clicked)
 
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
