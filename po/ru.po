@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: numo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:19+0700\n"
-"PO-Revision-Date: 2026-12-06 17:57+0700\n"
+"POT-Creation-Date: 2026-12-09 23:07+0700\n"
+"PO-Revision-Date: 2026-12-14 19:16+0700\n"
 "Last-Translator: Nu_nik_kak_nik <\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: data/io.github.Nu_nik_kak_nik.Numo.desktop.in:2
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:7 src/ui/window.ui:6
-#: src/ui/window.ui:30
+#: src/ui/window.ui:38
 msgid "Numo"
 msgstr "Numo"
 
@@ -31,18 +31,50 @@ msgid "math;game;arithmetic;"
 msgstr "математика;игра;арифметика;"
 
 #: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:13
+msgid "Default window width"
+msgstr "Ширина окна по умолчанию"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:14
+msgid "The width of the application window."
+msgstr "Ширина окна приложения."
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:19
+msgid "Default window height"
+msgstr "Вычота окна по умолчанию"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:20
+msgid "The height of the application window."
+msgstr "Высота окна приложения."
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:25
+msgid "Window maximized"
+msgstr "Окно развернуто на весь экран"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:26
+msgid "Whether the application window is maximized."
+msgstr "Является ли окно приложения развернутым на весь экран."
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:31
+msgid "Window fullscreen"
+msgstr "Перейти в полноэкранный режим"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:32
+msgid "Whether the application window is fullscreen."
+msgstr "Находится ли окно приложения в полноэкранном режиме."
+
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:37
 msgid "Default difficulty"
 msgstr "Сложность по умолчанию"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:14
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:38
 msgid "Difficulty applied to all game modes by default."
 msgstr "Сложность, применяемая ко всем режимам игры по умолчанию."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:19
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:43
 msgid "Record task details"
 msgstr "Записывать сведения по каждой задаче"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:20
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:44
 msgid ""
 "Collects per-task details during a session. Kept in memory, deleted when the "
 "user return to the main screen."
@@ -50,142 +82,142 @@ msgstr ""
 "Собирает данные по каждому заданию в ходе игровой сессии. Хранится пока "
 "пользователь не возвращается на главную."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:29
-#: src/ui/session_dialog.ui:164 src/ui/settings.ui:48
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:53
+#: src/ui/session_dialog.ui:170 src/ui/settings.ui:48
 msgid "Lives"
 msgstr "Жизни"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:30
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:54
 msgid "Number of mistakes allowed per session in Survival mode."
 msgstr "Количество ошибок, допустимых за игру в режиме «Выживание»."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:36
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:60
 msgid "Timer duration"
 msgstr "Длительность таймера"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:37
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:61
 msgid "Duration of the Timer mode in minutes."
-msgstr "Длительность режима «На время» в минутах."
+msgstr "Длительность режима «Таймер» в минутах."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:43
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:67
 msgid "Initial time for Timer + Bonus"
-msgstr "Начальное время для «Время + Бонус»"
+msgstr "Начальное время для «Таймер + Бонус»"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:44
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:68
 msgid "Starting time of the Timer + Bonus mode in seconds."
-msgstr "Начальное время режима «Время + Бонус» в секундах."
+msgstr "Начальное время режима «Таймер + Бонус» в секундах."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:50
-#: src/ui/session_dialog.ui:230 src/ui/settings.ui:103
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:74
+#: src/ui/session_dialog.ui:239 src/ui/settings.ui:103
 msgid "Bonus per correct answer"
 msgstr "Бонус за правильный ответ"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:51
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:75
 msgid "Extra seconds added for each correct answer in Timer + Bonus mode."
 msgstr ""
-"Дополнительные секунды за каждый правильный ответ в режиме «Время + Бонус»."
+"Дополнительные секунды за каждый правильный ответ в режиме «Таймер + Бонус»."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:57
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:81
 msgid "Task count"
 msgstr "Количество задач"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:58
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:82
 msgid "Number of tasks in the Task Count mode."
 msgstr "Количество задач в режиме «На количество»."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:64 src/ui/settings.ui:140
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:88 src/ui/settings.ui:140
 msgid "Number of recent sessions"
 msgstr "Количество последних игр"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:65
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:89
 msgid "Number of recent sessions displayed in session statistics."
 msgstr "Количество последних игр, отображаемых в статистике."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:70
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:94
 msgid "Custom difficulty: addition enabled"
 msgstr "Пользовательская сложность: включено ли сложение"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:71
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:95
 msgid "Whether addition is enabled in custom difficulty."
 msgstr "Включено ли сложение в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:76
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:100
 msgid "Custom difficulty: subtraction enabled"
 msgstr "Пользовательская сложность: включено ли вычитание"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:77
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:101
 msgid "Whether subtraction is enabled in custom difficulty."
 msgstr "Включено ли вычитание в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:82
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:106
 msgid "Custom difficulty: multiplication enabled"
 msgstr "Пользовательская сложность: включено ли умножение"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:83
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:107
 msgid "Whether multiplication is enabled in custom difficulty."
 msgstr "Включено ли умножение в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:88
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:112
 msgid "Custom difficulty: division enabled"
 msgstr "Пользовательская сложность: включено ли деление"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:89
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:113
 msgid "Whether division is enabled in custom difficulty."
 msgstr "Включено ли деление в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:94
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:118
 msgid "Custom difficulty: integer division enabled"
 msgstr "Пользовательская сложность: включено ли div"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:95
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:119
 msgid "Whether integer division is enabled in custom difficulty."
 msgstr "Включён ли div в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:100
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:124
 msgid "Custom difficulty: modulo enabled"
 msgstr "Пользовательская сложность: включено ли mod"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:101
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:125
 msgid "Whether modulo is enabled in custom difficulty."
 msgstr "Включён ли mod в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:107
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:131
 msgid "Custom difficulty: addition minimum"
 msgstr "Пользовательская сложность: минимум для сложения"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:108
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:132
 msgid "Minimum operand for addition in custom difficulty."
 msgstr "Минимальный операнд для сложения в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:114
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:138
 msgid "Custom difficulty: addition maximum"
 msgstr "Пользовательская сложность: максимум для сложения"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:115
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:139
 msgid "Maximum operand for addition in custom difficulty."
 msgstr "Максимальный операнд для сложения в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:121
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:145
 msgid "Custom difficulty: subtraction minimum"
 msgstr "Пользовательская сложность: минимум для вычитания"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:122
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:146
 msgid "Minimum operand for subtraction in custom difficulty."
 msgstr "Минимальный операнд для вычитания в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:128
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:152
 msgid "Custom difficulty: subtraction maximum"
 msgstr "Пользовательская сложность: максимум для вычитания"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:129
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:153
 msgid "Maximum operand for subtraction in custom difficulty."
 msgstr "Максимальный операнд для вычитания в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:134
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:158
 msgid "Custom difficulty: subtraction result is not negative"
 msgstr "Пользовательская сложность: результат вычитания неотрицателен"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:135
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:159
 msgid ""
 "Whether subtraction results are always non-negative in custom difficulty. "
 "Only applies when the operand range is fully positive."
@@ -193,67 +225,67 @@ msgstr ""
 "Всегда ли результаты вычитания неотрицательны в пользовательской сложности. "
 "Применяется, только если диапазон операндов полностью положительный."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:141
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:165
 msgid "Custom difficulty: multiplication minimum"
 msgstr "Пользовательская сложность: минимум для умножения"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:142
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:166
 msgid "Minimum factor for multiplication in custom difficulty."
 msgstr "Минимальный множитель для умножения в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:148
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:172
 msgid "Custom difficulty: multiplication maximum"
 msgstr "Пользовательская сложность: максимум для умножения"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:149
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:173
 msgid "Maximum factor for multiplication in custom difficulty."
 msgstr "Максимальный множитель для умножения в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:155
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:179
 msgid "Custom difficulty: division minimum"
 msgstr "Пользовательская сложность: минимум для деления"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:156
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:180
 msgid "Minimum divisor for division in custom difficulty."
 msgstr "Минимальный делитель для деления в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:162
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:186
 msgid "Custom difficulty: division maximum"
 msgstr "Пользовательская сложность: максимум для деления"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:163
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:187
 msgid "Maximum divisor for division in custom difficulty."
 msgstr "Максимальный делитель для деления в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:169
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:193
 msgid "Custom difficulty: integer division minimum"
 msgstr "Пользовательская сложность: минимум для div"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:170
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:194
 msgid "Minimum divisor for integer division in custom difficulty."
 msgstr "Минимальный делитель для div в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:176
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:200
 msgid "Custom difficulty: integer division maximum"
 msgstr "Пользовательская сложность: максимум для div"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:177
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:201
 msgid "Maximum divisor for integer division in custom difficulty."
 msgstr "Максимальный делитель для div в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:183
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:207
 msgid "Custom difficulty: modulo minimum"
 msgstr "Пользовательская сложность: минимум для mod"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:184
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:208
 msgid "Minimum divisor for modulo in custom difficulty."
 msgstr "Минимальный делитель для mod в пользовательской сложности."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:190
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:214
 msgid "Custom difficulty: modulo maximum"
 msgstr "Пользовательская сложность: максимум для mod"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:191
+#: data/io.github.Nu_nik_kak_nik.Numo.gschema.xml:215
 msgid "Maximum divisor for modulo in custom difficulty."
 msgstr "Максимальный делитель для mod в пользовательской сложности."
 
@@ -263,64 +295,71 @@ msgstr "Тренировка устного счёта"
 
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:10
 msgid ""
-"Numo is an app designed to train mental arithmetic skills. Tasks appear one "
-"after another, answers are checked immediately, and nothing distracts you. "
-"Choose from four game modes, select a preset difficulty level, or create a "
-"custom configuration."
+"Numo turns mental math into a quick and fun game. Tasks come one after "
+"another, answers are checked instantly, and the interface keeps you focused "
+"on the task at hand. Choose one of four modes, a pre-set difficulty level, "
+"or create your own configuration and practice at your own pace."
 msgstr ""
-"Numo — это приложение, предназначенное для тренировки навыков устного счёта. "
-"Задания появляются одно за другим, ответы проверяются мгновенно, и ничто не "
-"отвлекает вас. Выберите один из четырёх игровых режимов, установите один из "
-"предустановленных уровней сложности или создайте собственную конфигурацию "
-"сложности."
-
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:16
-msgid "Four ways to practice mental math:"
-msgstr "Четыре способа потренировать устный счёт:"
+"Numo превращает устный счёт в быструю и увлекательную игру. Задачи идут одна "
+"за другой, ответы проверяются мгновенно, а интерфейс не отвлекает от "
+"процесса. Выбирайте один из четырёх режимов, готовый уровень сложности или "
+"создайте собственную конфигурацию и тренируйтесь в своём темпе."
 
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:18
 msgid ""
-"Survival: solve the task until you run out of lives. A test of your focus "
+"Numo isn't just an app for mental math exercises, but also offers "
+"comprehensive game statistics. The app features four modes:"
+msgstr ""
+"Numo — это не просто приложение для упражнений в устном счете, но и "
+"приложение, предоставляющее подробную игровую статистику. В приложении "
+"доступны четыре режима:"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:23
+msgid ""
+"Survival Mode: solve tasks until you run out of lives. The number of "
+"mistakes you can make is set in the settings. This mode tests your attention "
 "and consistency."
 msgstr ""
-"Выживание: решайте задачи, пока не закончатся жизни. Проверка на внимание и "
-"постоянство."
+"Выживание: решайте задачи, пока не кончатся жизни. Количество ошибок, "
+"которые вы можете себе позволить, задаётся в настройках. Проверка на "
+"внимательность и стабильность."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:22
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:28
 msgid ""
-"Timer: a fixed countdown. Solve as many tasks as you can before time runs "
-"out."
+"Timer: a countdown with a fixed time limit. Solve as many tasks as possible "
+"before time runs out."
 msgstr ""
-"Таймер: фиксированный обратный отсчёт. Решите как можно больше задач, пока "
-"не истекло время."
+"Таймер: обратный отсчёт с фиксированным лимитом. Успейте решить как можно "
+"больше задач, пока не вышло время."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:26
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:32
 msgid ""
 "Timer + Bonus: start with a small amount of time and earn extra seconds for "
-"every correct answer."
+"each correct answer."
 msgstr ""
-"Таймер + бонус: начните с небольшого запаса времени и зарабатывайте "
+"Таймер + бонус: начинаете с небольшим запасом времени и получаете "
 "дополнительные секунды за каждый правильный ответ."
-
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:30
-msgid ""
-"Task Count: a set number of tasks to solve. A clear goal to reach at your "
-"own pace."
-msgstr ""
-"На количество: определённое количество задач, которые необходимо решить. "
-"Чёткая цель, к которой можно стремиться в удобном для вас темпе."
 
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:36
 msgid ""
-"The game has three difficulty levels, and the default is medium. Each level "
-"changes the number ranges in the tasks. In custom mode, you can set the "
-"ranges and operations yourself:"
+"Task Count: you must solve a set number of tasks. A clear goal that you work "
+"toward at your own pace."
 msgstr ""
-"В игре есть три уровня сложности, и по умолчанию используется средний. "
-"Каждый уровень меняет диапазоны чисел в задачах. В пользовательском режиме "
-"диапазоны и операции можно задать самостоятельно:"
+"На количество: нужно решить заданное число задач. Чёткая цель, которую вы "
+"проходите в своём темпе."
 
 #: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:42
+msgid ""
+"For each mode, you can choose one of three preset difficulty levels or "
+"create your own configuration. The game has three difficulty levels, and the "
+"default is medium. Each level changes the number ranges in the tasks:"
+msgstr ""
+"Для каждого режима можно выбрать один из трёх предустановленных уровней "
+"сложности или создать собственную настройку. В игре предусмотрено три уровня "
+"сложности, причём по умолчанию установлен средний. Каждый уровень изменяет "
+"диапазоны чисел в заданиях:"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:49
 msgid ""
 "Easy: addition, subtraction, and a bit of multiplication. Simple operations "
 "using small numbers, with no negative numbers."
@@ -328,7 +367,7 @@ msgstr ""
 "Лёгкий уровень: сложение, вычитание и немного умножения. Простые "
 "арифметические действия с небольшими числами, без отрицательных чисел."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:46
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:54
 msgid ""
 "Medium: precise division is introduced. Numbers become larger, problems more "
 "complex, and addition and subtraction operations may involve negative values."
@@ -336,7 +375,7 @@ msgstr ""
 "Средний уровень: вводится деление. Числа становятся больше, задачи сложнее, "
 "а в операциях сложения и вычитания могут встречаться отрицательные числа."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:51
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:59
 msgid ""
 "Hard: integer division and mod are introduced, and negative numbers may now "
 "appear in multiplication and division operations."
@@ -344,28 +383,39 @@ msgstr ""
 "Сложный: вводятся div и mod, а также в операциях умножения и деления теперь "
 "могут встречаться отрицательные числа."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:55
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:64
 msgid ""
-"Custom: Complete control over the task. Choose any combination of "
-"operations, set custom number ranges for each."
+"Custom: complete control over the task. Choose any combination of operations "
+"(addition, subtraction, multiplication, division, integer division, and "
+"remainder), set custom number ranges for each, and specify whether "
+"subtraction results are allowed to be negative. There are, however, a few "
+"constraints: at least one operation must remain enabled, and each range must "
+"span a minimum of five values."
 msgstr ""
-"Пользовательский: Полный контроль над задачей. Выберите любое сочетание "
-"операций и задайте для каждой из них собственные диапазоны чисел."
+"Пользовательский: полный контроль над параметрами заданий. Вы можете выбрать "
+"любые операции, задать для каждой из них свой диапазон чисел, а также "
+"определить, допустимы ли отрицательные результаты при вычитании. Существует "
+"лишь несколько ограничений: должна быть выбрана как минимум одна операция, а "
+"каждый диапазон должен охватывать не менее пяти значений."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:61
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:75
 msgid ""
-"Every session is recorded: result, accuracy, and time spent. The statistics "
-"screen shows your best results per mode and difficulty, recent games. The "
-"number of recent sessions shown is adjustable. Data can be exported and "
-"imported as JSON at any time."
+"Each session is saved: the result, accuracy, and time taken. The statistics "
+"window displays an overview, the best results for each mode and difficulty "
+"level, and a list of recent matches. The number of recent matches shown can "
+"be customized in the settings. Click on any recent match or best result to "
+"view the details of that gaming session. Data can be exported and imported "
+"in JSON format, and deleted at any time."
 msgstr ""
-"Каждая игровая сессия фиксируется: результат, точность и затраченное время. "
-"На экране статистики отображаются ваши лучшие результаты по каждому режиму и "
-"уровню сложности, а также последние игры. Количество отображаемых последних "
-"игровых сессий можно настроить. Данные можно в любой момент экспортировать и "
-"импортировать в формате JSON."
+"Каждая сессия сохраняется: результат, точность и затраченное время. В окне "
+"статистики отображается обзор, лучшие результаты для каждого режима и уровня "
+"сложности, а также список последних игр. Количество отображаемых последних "
+"игр можно настроить в настройках. Нажмите на любую из последних игр или "
+"лучший результат, чтобы просмотреть подробности данной игровой сессии. "
+"Данные можно экспортировать и импортировать в формате JSON, а также удалить "
+"в любой момент."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:68
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:85
 msgid ""
 "Numo stays out of your way: large readable tasks, a clean interface, and "
 "nothing between you and the numbers."
@@ -373,31 +423,35 @@ msgstr ""
 "Numo не мешает вам: крупные, легко читаемые задачи, лаконичный приятный "
 "интерфейс, ничего вас не отвлекает от задач."
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:75
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:92
 msgid "Nu_nik_kak_nik"
 msgstr "Nu_nik_kak_nik"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:103
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:120
 msgid "Main screen with game mode selection"
 msgstr "Главный экран с выбором режима игры"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:107
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:124
 msgid "Game screen in \"Task Count\" mode"
 msgstr "Игровой экран в режиме «На количество»"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:111
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:128
 msgid "Game screen in \"Task Count\" mode (light mode)"
 msgstr "Игровой экран в режиме «На количество» (светлая тема)"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:115
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:132
 msgid "Game session result screen with statistics"
 msgstr "Экран результатов игры со статистикой"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:119
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:136
 msgid "User statistics screen"
 msgstr "Экран статистики пользователя"
 
-#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:123
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:140
+msgid "Compact view of the screen showing details of the gaming session"
+msgstr "Компактный вид экрана с подробной информацией об игровой сессии"
+
+#: data/io.github.Nu_nik_kak_nik.Numo.metainfo.xml.in:144
 msgid "Game modes and difficulty settings screen"
 msgstr "Экран настроек режимов игры и сложности"
 
@@ -481,59 +535,59 @@ msgstr "Обзор"
 msgid "Mode"
 msgstr "Режим"
 
-#: src/ui/session_dialog.ui:46 src/ui/settings.ui:16
+#: src/ui/session_dialog.ui:49 src/ui/settings.ui:16
 msgid "Difficulty"
 msgstr "Уровень сложности"
 
-#: src/ui/session_dialog.ui:61
+#: src/ui/session_dialog.ui:67
 msgid "Date"
 msgstr "Дата"
 
-#: src/ui/session_dialog.ui:81
+#: src/ui/session_dialog.ui:87
 msgid "Results"
 msgstr "Результаты"
 
-#: src/ui/session_dialog.ui:84 src/ui/statistics.ui:93
+#: src/ui/session_dialog.ui:90 src/ui/statistics.ui:93
 msgid "Time played"
 msgstr "Время в игре"
 
-#: src/ui/session_dialog.ui:103
+#: src/ui/session_dialog.ui:109
 msgid "Solved"
 msgstr "Решено"
 
-#: src/ui/session_dialog.ui:122
+#: src/ui/session_dialog.ui:128
 msgid "Failed"
 msgstr "Провалено"
 
-#: src/ui/session_dialog.ui:141
+#: src/ui/session_dialog.ui:147
 msgid "Accuracy"
 msgstr "Точность"
 
-#: src/ui/session_dialog.ui:161
+#: src/ui/session_dialog.ui:167
 msgid "Mode Settings"
 msgstr "Настройки режима"
 
-#: src/ui/session_dialog.ui:186 src/ui/settings.ui:69
+#: src/ui/session_dialog.ui:193 src/ui/settings.ui:69
 msgid "Duration"
 msgstr "Длительность"
 
-#: src/ui/session_dialog.ui:208 src/ui/settings.ui:89
+#: src/ui/session_dialog.ui:216 src/ui/settings.ui:89
 msgid "Initial time"
 msgstr "Начальное время"
 
-#: src/ui/session_dialog.ui:252
+#: src/ui/session_dialog.ui:262
 msgid "Target tasks"
 msgstr "Количество задач"
 
-#: src/ui/settings.py:224
+#: src/ui/settings.py:228
 msgid "At least one operation must be enabled"
 msgstr "Должна быть включена минимум одна операция"
 
-#: src/ui/settings.py:234
+#: src/ui/settings.py:238
 msgid "About custom difficulty"
 msgstr "О пользовательской сложности"
 
-#: src/ui/settings.py:238
+#: src/ui/settings.py:242
 msgid ""
 "- These settings apply only to the custom difficulty.\n"
 "- Division is always performed exactly.\n"
@@ -549,31 +603,31 @@ msgstr ""
 "- Минимальный диапазон значений пять чисел (например, 1–5).\n"
 "- Хотя бы одна операция должна быть включена."
 
-#: src/ui/settings.py:253 src/utils/toast_builder.py:40
+#: src/ui/settings.py:257 src/utils/toast_builder.py:40
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/ui/settings.py:260
+#: src/ui/settings.py:264
 msgid "Reset custom difficulty?"
 msgstr "Сбросить пользовательскую сложность?"
 
-#: src/ui/settings.py:261
+#: src/ui/settings.py:265
 msgid "All ranges and operations will be reset to the Medium preset."
 msgstr "Все диапазоны и операции сбросятся к среднему уровню."
 
-#: src/ui/settings.py:263 src/ui/statistics.py:282 src/ui/window.py:408
+#: src/ui/settings.py:267 src/ui/statistics.py:324 src/ui/window.py:449
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/ui/settings.py:264
+#: src/ui/settings.py:268
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/ui/settings.py:277
+#: src/ui/settings.py:281
 msgid "Custom difficulty reset to Medium"
 msgstr "Пользовательский уровень сложности сброшена к средней"
 
-#: src/ui/settings.py:291
+#: src/ui/settings.py:295
 msgid "Invalid range"
 msgstr "Недопустимый диапазон"
 
@@ -591,7 +645,7 @@ msgid "Easy"
 msgstr "Лёгкий"
 
 #: src/ui/settings.ui:21 src/ui/statistics.ui:178 src/ui/statistics.ui:237
-#: src/ui/statistics.ui:296 src/ui/statistics.ui:355 src/ui/window.ui:506
+#: src/ui/statistics.ui:296 src/ui/statistics.ui:355 src/ui/window.ui:523
 msgid "Medium"
 msgstr "Средний"
 
@@ -623,7 +677,7 @@ msgstr "Допустимо ошибок"
 
 #: src/ui/settings.ui:66
 msgid "Timer Mode"
-msgstr "Режим «На время»"
+msgstr "Режим «Таймер»"
 
 #: src/ui/settings.ui:70
 msgid "Minutes"
@@ -631,7 +685,7 @@ msgstr "Минуты"
 
 #: src/ui/settings.ui:86
 msgid "Timer + Bonus Mode"
-msgstr "Режим «Время + Бонус»"
+msgstr "Режим «Таймер + Бонус»"
 
 #: src/ui/settings.ui:90 src/ui/settings.ui:104
 msgid "Seconds"
@@ -645,7 +699,7 @@ msgstr "Режим «На количество»"
 msgid "Number of tasks"
 msgstr "Количество задач"
 
-#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:556
+#: src/ui/settings.ui:137 src/ui/statistics.ui:6 src/ui/window.ui:574
 msgid "Statistics"
 msgstr "Статистика"
 
@@ -764,19 +818,19 @@ msgctxt "shortcut window"
 msgid "Return to home"
 msgstr "Вернуться на главный экран"
 
-#: src/ui/statistics.py:212
+#: src/ui/statistics.py:256
 msgid "No sessions yet"
 msgstr "Пока нет матчей"
 
-#: src/ui/statistics.py:213
+#: src/ui/statistics.py:257
 msgid "Play a game to see statistics here"
 msgstr "Сыграйте в игру, чтобы увидеть статистику"
 
-#: src/ui/statistics.py:225
+#: src/ui/statistics.py:269
 msgid "No more sessions"
 msgstr "Больше игр нет"
 
-#: src/ui/statistics.py:227
+#: src/ui/statistics.py:271
 #, python-format
 msgid "You have fewer than %(limit)d recorded session"
 msgid_plural "You have fewer than %(limit)d recorded sessions"
@@ -784,35 +838,35 @@ msgstr[0] "Вы сыграли меньше %(limit)d раза"
 msgstr[1] "Вы сыграли меньше %(limit)d раз"
 msgstr[2] "Вы сыграли меньше %(limit)d раз"
 
-#: src/ui/statistics.py:279
+#: src/ui/statistics.py:321
 msgid "Delete all statistics?"
 msgstr "Удалить всю статистику?"
 
-#: src/ui/statistics.py:280
+#: src/ui/statistics.py:322
 msgid "This action cannot be undone."
 msgstr "Это действие нельзя отменить."
 
-#: src/ui/statistics.py:283
+#: src/ui/statistics.py:325
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/ui/statistics.py:303 src/ui/statistics.ui:411
+#: src/ui/statistics.py:345 src/ui/statistics.ui:411
 msgid "Export statistics"
 msgstr "Экспорт статистики"
 
-#: src/ui/statistics.py:314
+#: src/ui/statistics.py:356
 msgid "Statistics exported"
 msgstr "Статистика экспортирована"
 
-#: src/ui/statistics.py:320 src/ui/statistics.ui:417
+#: src/ui/statistics.py:362 src/ui/statistics.ui:417
 msgid "Import statistics"
 msgstr "Импорт статистики"
 
-#: src/ui/statistics.py:330
+#: src/ui/statistics.py:372
 msgid "Statistics imported"
 msgstr "Статистика импортирована"
 
-#: src/ui/statistics.py:367
+#: src/ui/statistics.py:409
 msgid "JSON files"
 msgstr "JSON файл"
 
@@ -840,19 +894,19 @@ msgstr "Общая точность"
 msgid "Best results"
 msgstr "Лучшие результаты"
 
-#: src/ui/statistics.ui:157 src/ui/window.ui:67 src/ui/window.ui:462
+#: src/ui/statistics.ui:157 src/ui/window.ui:74 src/ui/window.ui:477
 msgid "Survival"
 msgstr "Выживание"
 
-#: src/ui/statistics.ui:216 src/ui/window.ui:86
+#: src/ui/statistics.ui:216 src/ui/window.ui:95
 msgid "Timer"
-msgstr "На время"
+msgstr "Таймер"
 
-#: src/ui/statistics.ui:275 src/ui/window.ui:105
+#: src/ui/statistics.ui:275 src/ui/window.ui:116
 msgid "Timer + Bonus"
-msgstr "Время + Бонус"
+msgstr "Таймер + Бонус"
 
-#: src/ui/statistics.ui:334 src/ui/window.ui:124
+#: src/ui/statistics.ui:334 src/ui/window.ui:137
 msgid "Task Count"
 msgstr "На количество"
 
@@ -872,27 +926,27 @@ msgstr "Удалить всю статистику"
 msgid "Record limit reached"
 msgstr "Достигнут лимит записей"
 
-#: src/ui/task_dialog.py:95 src/ui/task_dialog.ui:120
+#: src/ui/task_dialog.py:97 src/ui/task_dialog.ui:120
 msgid "Nothing to Show"
 msgstr "Нечего показывать"
 
-#: src/ui/task_dialog.py:96 src/ui/task_dialog.ui:121
+#: src/ui/task_dialog.py:98 src/ui/task_dialog.ui:121
 msgid "Select at least one filter to see your tasks."
 msgstr "Выберите хотя бы один критерий, для просмотра ваших задач."
 
-#: src/ui/task_dialog.py:110
+#: src/ui/task_dialog.py:112
 msgid "No Correct Answers"
 msgstr "Нет правильных ответов"
 
-#: src/ui/task_dialog.py:111
+#: src/ui/task_dialog.py:113
 msgid "You answered every task incorrectly."
 msgstr "Вы ответили на все задания неправильно."
 
-#: src/ui/task_dialog.py:115
+#: src/ui/task_dialog.py:117
 msgid "No Wrong Answers"
 msgstr "Нет неправильных ответов"
 
-#: src/ui/task_dialog.py:116
+#: src/ui/task_dialog.py:118
 msgid "You didn't make any mistakes."
 msgstr "Вы решили всё правильно."
 
@@ -904,7 +958,7 @@ msgstr "Статистика по задачам"
 msgid "Show correct answers"
 msgstr "Показать правильные ответы"
 
-#: src/ui/task_dialog.ui:58 src/ui/window.ui:357
+#: src/ui/task_dialog.ui:58 src/ui/window.ui:372
 msgid "Correct"
 msgstr "Правильно"
 
@@ -912,103 +966,103 @@ msgstr "Правильно"
 msgid "Show wrong answers"
 msgstr "Показать неправильные ответы"
 
-#: src/ui/task_dialog.ui:82 src/ui/window.ui:381
+#: src/ui/task_dialog.ui:82 src/ui/window.ui:396
 msgid "Wrong"
 msgstr "Неверно"
 
-#: src/ui/window.py:213
+#: src/ui/window.py:254
 msgid "No active game"
 msgstr "Нет активной игры"
 
-#: src/ui/window.py:216
+#: src/ui/window.py:257
 msgid "The game is already over"
 msgstr "Игра уже окончена"
 
-#: src/ui/window.py:221
+#: src/ui/window.py:262
 msgid "Please enter an answer"
 msgstr "Пожалуйста, введите ответ"
 
-#: src/ui/window.py:228
+#: src/ui/window.py:269
 msgid "Please enter a integer"
 msgstr "Пожалуйста, введите целое число"
 
-#: src/ui/window.py:405
+#: src/ui/window.py:446
 msgid "Interrupt the game?"
 msgstr "Выйти из игры"
 
-#: src/ui/window.py:406
+#: src/ui/window.py:447
 msgid "Your progress will not be saved."
 msgstr "Текущий прогресс не будет сохранён."
 
-#: src/ui/window.py:409
+#: src/ui/window.py:450
 msgid "Interrupt"
 msgstr "Выйти"
 
-#: src/ui/window.ui:40
+#: src/ui/window.ui:48
 msgid "Main Menu"
 msgstr "Главное меню"
 
-#: src/ui/window.ui:68
+#: src/ui/window.ui:75
 msgid "Solve until your lives run out"
 msgstr "Решайте задачи, пока не закончатся жизни"
 
-#: src/ui/window.ui:87
+#: src/ui/window.ui:96
 msgid "Solve as many as possible in a fixed time"
 msgstr "Выполните как можно больше задач за фиксированное время"
 
-#: src/ui/window.ui:106
+#: src/ui/window.ui:117
 msgid "Earn extra seconds for every correct answer"
 msgstr "За правильный ответ вы получаете дополнительное время"
 
-#: src/ui/window.ui:125
+#: src/ui/window.ui:138
 msgid "Complete a set number of tasks"
 msgstr "Выполнить заданное количество задач"
 
-#: src/ui/window.ui:154
+#: src/ui/window.ui:169
 msgid "Game"
 msgstr "Игра"
 
-#: src/ui/window.ui:165
+#: src/ui/window.ui:180
 msgid "Back"
 msgstr "Выйти"
 
-#: src/ui/window.ui:252
+#: src/ui/window.ui:267
 msgid "Submit"
 msgstr "Проверить"
 
-#: src/ui/window.ui:278
+#: src/ui/window.ui:293
 msgid "Game Over"
 msgstr "Конец игры"
 
-#: src/ui/window.ui:295
+#: src/ui/window.ui:310
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/ui/window.ui:405
+#: src/ui/window.ui:420
 msgid "Accuracy (%)"
 msgstr "Точность (%)"
 
-#: src/ui/window.ui:429
+#: src/ui/window.ui:444
 msgid "Time"
 msgstr "Время"
 
-#: src/ui/window.ui:516
+#: src/ui/window.ui:533
 msgid "Statistics on Tasks"
 msgstr "Статистика по задачам"
 
-#: src/ui/window.ui:525
+#: src/ui/window.ui:543
 msgid "Task Details"
 msgstr "Детали задач"
 
-#: src/ui/window.ui:552
+#: src/ui/window.ui:570
 msgid "Preferences"
 msgstr "Настройки"
 
-#: src/ui/window.ui:560
+#: src/ui/window.ui:578
 msgid "About Numo"
 msgstr "О Numo"
 
-#: src/ui/window.ui:564
+#: src/ui/window.ui:582
 msgid "Keyboard Shortcuts"
 msgstr "Сочетания клавиш"
 
@@ -1060,6 +1114,25 @@ msgstr[2] "%(count)d задач"
 #: src/utils/toast_builder.py:23
 msgid "Details"
 msgstr "Детали"
+
+#~ msgid "Four ways to practice mental math:"
+#~ msgstr "Четыре способа потренировать устный счёт:"
+
+#~ msgid ""
+#~ "The game has three difficulty levels, and the default is medium. Each "
+#~ "level changes the number ranges in the tasks. In custom mode, you can set "
+#~ "the ranges and operations yourself:"
+#~ msgstr ""
+#~ "В игре есть три уровня сложности, и по умолчанию используется средний. "
+#~ "Каждый уровень меняет диапазоны чисел в задачах. В пользовательском "
+#~ "режиме диапазоны и операции можно задать самостоятельно:"
+
+#~ msgid ""
+#~ "Custom: Complete control over the task. Choose any combination of "
+#~ "operations, set custom number ranges for each."
+#~ msgstr ""
+#~ "Пользовательский: Полный контроль над задачей. Выберите любое сочетание "
+#~ "операций и задайте для каждой из них собственные диапазоны чисел."
 
 #, python-format
 #~ msgid "%(bonus)d s"

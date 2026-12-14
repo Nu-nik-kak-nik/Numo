@@ -8,35 +8,43 @@
   <summary>Mental math training</summary>
   <description>
     <p>
-      Numo is an app designed to train mental arithmetic skills.
-      Tasks appear one after another, answers are checked immediately, and nothing distracts you.
-      Choose from four game modes, select a preset difficulty level, or create a custom configuration.
+      Numo turns mental math into a quick and fun game. Tasks come
+      one after another, answers are checked instantly, and the
+      interface keeps you focused on the task at hand. Choose one of
+      four modes, a pre-set difficulty level, or create your own
+      configuration and practice at your own pace.
     </p>
 
-    <p>Four ways to practice mental math:</p>
+    <p>
+      Numo isn't just an app for mental math exercises, but also offers
+      comprehensive game statistics. The app features four modes:
+    </p>
+
     <ul>
       <li>
-        Survival: solve the task until you run out of lives.
-        A test of your focus and consistency.
+        Survival Mode: solve tasks until you run out of lives. The
+        number of mistakes you can make is set in the settings. This
+        mode tests your attention and consistency.
       </li>
       <li>
-        Timer: a fixed countdown. Solve as many tasks as you can
-        before time runs out.
+        Timer: a countdown with a fixed time limit. Solve as many
+        tasks as possible before time runs out.
       </li>
       <li>
-        Timer + Bonus: start with a small amount of time and
-        earn extra seconds for every correct answer.
+        Timer + Bonus: start with a small amount of time and earn
+        extra seconds for each correct answer.
       </li>
       <li>
-        Task Count: a set number of tasks to solve. A clear goal to
-        reach at your own pace.
+        Task Count: you must solve a set number of tasks. A clear goal
+        that you work toward at your own pace.
       </li>
     </ul>
 
     <p>
-      The game has three difficulty levels, and the default is medium.
-      Each level changes the number ranges in the tasks. In custom mode,
-      you can set the ranges and operations yourself:
+      For each mode, you can choose one of three preset difficulty
+      levels or create your own configuration. The game has three
+      difficulty levels, and the default is medium. Each level
+      changes the number ranges in the tasks:
     </p>
     <ul>
       <li>
@@ -45,24 +53,32 @@
       </li>
       <li>
         Medium: precise division is introduced. Numbers become larger,
-        problems more complex, and addition and subtraction operations may
-        involve negative values.
+        problems more complex, and addition and subtraction operations
+        may involve negative values.
       </li>
       <li>
         Hard: integer division and mod are introduced, and negative
         numbers may now appear in multiplication and division operations.
       </li>
       <li>
-        Custom: Complete control over the task.
-        Choose any combination of operations, set custom number ranges for each.
+        Custom: complete control over the task. Choose any combination
+        of operations (addition, subtraction, multiplication, division,
+        integer division, and remainder), set custom number ranges for
+        each, and specify whether subtraction results are allowed to be
+        negative. There are, however, a few constraints: at least one
+        operation must remain enabled, and each range must span a
+        minimum of five values.
       </li>
     </ul>
 
     <p>
-      Every session is recorded: result, accuracy, and time spent.
-      The statistics screen shows your best results per mode and difficulty, recent games.
-      The number of recent sessions shown is adjustable.
-      Data can be exported and imported as JSON at any time.
+      Each session is saved: the result, accuracy, and time taken.
+      The statistics window displays an overview, the best results
+      for each mode and difficulty level, and a list of recent
+      matches. The number of recent matches shown can be customized
+      in the settings. Click on any recent match or best result to
+      view the details of that gaming session. Data can be exported
+      and imported in JSON format, and deleted at any time.
     </p>
 
     <p>
@@ -74,6 +90,15 @@
   <developer id="io.github.nu_nik_kak_nik">
     <name>Nu_nik_kak_nik</name>
   </developer>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
 
 
   <url type="homepage">https://github.com/Nu-nik-kak-nik/Numo</url>
@@ -91,6 +116,8 @@
   <translation type="gettext">numo</translation>
   <launchable type="desktop-id">io.github.Nu_nik_kak_nik.Numo.desktop</launchable>
   <content_rating type="oars-1.1" />
+
+  <icon type="stock">io.github.Nu_nik_kak_nik.Numo</icon>
 
   <branding>
     <color type="primary" scheme_preference="light">#8ff0a4</color>
@@ -119,12 +146,40 @@
       <caption>User statistics screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://github.com/Nu-nik-kak-nik/Numo/raw/main/data/screenshots/6-settings.png</image>
+      <image>https://github.com/Nu-nik-kak-nik/Numo/raw/main/data/screenshots/6-session-details-compact.png</image>
+      <caption>Compact view of the screen showing details of the gaming session</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://github.com/Nu-nik-kak-nik/Numo/raw/main/data/screenshots/7-settings.png</image>
       <caption>Game modes and difficulty settings screen</caption>
     </screenshot>
   </screenshots>
 
   <releases>
+    <release version="0.7" date="2026-12-14">
+      <description translate="no">
+        <p>Task statistics and a new detailed view of game sessions:</p>
+        <ul>
+          <li>
+            Added a new feature: recording task details during a game session
+            and viewing them in a separate window after the session ends.
+            Recording can be enabled or disabled in the settings.
+          </li>
+          <li>
+            Added a dialog box with full information about any recent match
+            or best result: mode, difficulty, score, accuracy, time, and
+            mode-specific settings.
+          </li>
+          <li>A redesigned results screen.</li>
+          <li>The interface is adapted for phone screens.</li>
+          <li>Updated UI and CSS of application windows.</li>
+          <li>
+            And other minor improvements to the project and the text documentation.
+          </li>
+        </ul>
+      </description>
+    </release>
+
     <release version="0.6" date="2026-11-11">
       <description translate="no">
         <p>button in a toast, translation, and much more:</p>

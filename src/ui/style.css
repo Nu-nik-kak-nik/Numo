@@ -47,6 +47,7 @@ entry.answer-entry:focus-within {
 button.submit-icon {
   -gtk-icon-size: 1.4em;
   min-height: 44px;
+  min-width: 44px;
   padding: 0px 36px;
 }
 
@@ -77,6 +78,8 @@ image.large-game-mode-icon.compact {
 
 button.info-icon {
   -gtk-icon-size: 1em;
+  min-height: 44px;
+  min-width: 44px;
 }
 
 row.success-bg {
