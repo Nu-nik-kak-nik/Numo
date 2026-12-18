@@ -15,18 +15,47 @@
         <setter object="results_clamp" property="margin-bottom">16</setter>
         <setter object="results_clamp" property="margin-start">8</setter>
         <setter object="results_clamp" property="margin-end">8</setter>
-
         <setter object="results_root_box" property="spacing">12</setter>
-
         <setter object="results_big_icon" property="margin-bottom">24</setter>
-
         <setter object="results_values_wrap" property="child-spacing">24</setter>
         <setter object="results_values_wrap" property="line-spacing">24</setter>
-
         <setter object="results_meta_wrap" property="child-spacing">18</setter>
         <setter object="results_meta_wrap" property="line-spacing">10</setter>
-
         <setter object="task_stats_button" property="margin-top">4</setter>
+
+        <setter object="game_clamp" property="margin-top">16</setter>
+        <setter object="game_clamp" property="margin-bottom">16</setter>
+        <setter object="game_clamp" property="margin-start">16</setter>
+        <setter object="game_clamp" property="margin-end">16</setter>
+        <setter object="status_label" property="margin-bottom">8</setter>
+        <setter object="bonus_label" property="margin-bottom">16</setter>
+        <setter object="expression_group" property="spacing">16</setter>
+        <setter object="input_group" property="spacing">16</setter>
+      </object>
+    </child>
+    <child>
+      <object class="AdwBreakpoint" id="short_breakpoint">
+        <condition>max-height: 400sp</condition>
+        <setter object="results_clamp" property="margin-top">12</setter>
+        <setter object="results_clamp" property="margin-bottom">16</setter>
+        <setter object="results_clamp" property="margin-start">8</setter>
+        <setter object="results_clamp" property="margin-end">8</setter>
+        <setter object="results_root_box" property="spacing">12</setter>
+        <setter object="results_big_icon" property="margin-bottom">24</setter>
+        <setter object="results_values_wrap" property="child-spacing">24</setter>
+        <setter object="results_values_wrap" property="line-spacing">24</setter>
+        <setter object="results_meta_wrap" property="child-spacing">18</setter>
+        <setter object="results_meta_wrap" property="line-spacing">10</setter>
+        <setter object="task_stats_button" property="margin-top">4</setter>
+
+        <setter object="status_label" property="margin-bottom">4</setter>
+        <setter object="bonus_label" property="margin-bottom">12</setter>
+        <setter object="expression_group" property="spacing">8</setter>
+        <setter object="input_group" property="spacing">8</setter>
+        <setter object="game_clamp" property="margin-top">8</setter>
+        <setter object="game_clamp" property="margin-bottom">8</setter>
+        <setter object="game_clamp" property="margin-start">8</setter>
+        <setter object="game_clamp" property="margin-end">8</setter>
       </object>
     </child>
     <property name="content">
@@ -191,7 +220,7 @@
                         <property name="vexpand">True</property>
                         <property name="child">
 
-                          <object class="AdwClamp">
+                          <object class="AdwClamp" id="game_clamp">
                             <property name="maximum-size">600</property>
                             <property name="margin-top">36</property>
                             <property name="margin-bottom">36</property>
@@ -209,7 +238,7 @@
                                     <property name="halign">center</property>
                                     <property name="margin-bottom">12</property>
                                     <style>
-                                      <class name="bonus-label"/>
+                                      <class name="status-label"/>
                                       <class name="title-2"/>
                                       <class name="numeric"/>
                                       <class name="dim-label"/>
@@ -222,6 +251,7 @@
                                     <property name="halign">center</property>
                                     <property name="margin-bottom">48</property>
                                     <style>
+                                      <class name="bonus-label"/>
                                       <class name="title-3"/>
                                       <class name="numeric"/>
                                       <class name="success"/>
@@ -229,7 +259,7 @@
                                   </object>
                                 </child>
                                 <child>
-                                  <object class="GtkBox">
+                                  <object class="GtkBox" id="expression_group">
                                     <property name="orientation">vertical</property>
                                     <property name="spacing">32</property>
                                     <property name="halign">center</property>
@@ -245,7 +275,7 @@
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="GtkBox">
+                                      <object class="GtkBox" id="input_group">
                                         <property name="orientation">vertical</property>
                                         <property name="spacing">32</property>
                                         <property name="halign">center</property>

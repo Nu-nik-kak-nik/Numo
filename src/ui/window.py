@@ -68,6 +68,9 @@ from numo.core.ui_constants import (
 class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
     __gtype_name__ = 'NumoWindow'
 
+    compact_breakpoint = Gtk.Template.Child()
+    short_breakpoint = Gtk.Template.Child()
+
     toast_overlay = Gtk.Template.Child()
     nav_view = Gtk.Template.Child()
 
@@ -98,10 +101,7 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
     results_big_icon = Gtk.Template.Child()
 
     task_stats_button = Gtk.Template.Child()
-
     results_ok_button = Gtk.Template.Child()
-
-    compact_breakpoint = Gtk.Template.Child()
 
     def __init__(self, settings: SettingsManager,
                  stats_manager: StatsManager, **kwargs):
@@ -169,11 +169,33 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
     def _connect_layout_signals(self) -> None:
         self.compact_breakpoint.connect("apply", self._on_compact_apply)
         self.compact_breakpoint.connect("unapply", self._on_compact_unapply)
+        self.short_breakpoint.connect("apply", self._on_short_apply)
+        self.short_breakpoint.connect("unapply", self._on_short_unapply)
 
     def _add_toast(self, toast: Adw.Toast) -> None:
         self.toast_overlay.add_toast(toast)
 
     def _on_compact_apply(self, *args) -> None:
+        self._on_breakpoint_apply()
+
+    def _on_compact_unapply(self, *args) -> None:
+        self._on_breakpoint_unapply()
+
+    def _on_short_apply(self, *args) -> None:
+        self.answer_entry.add_css_class("short")
+        self.submit_button.add_css_class("short")
+        self.status_label.add_css_class("short")
+        self.bonus_label.add_css_class("short")
+        self._on_breakpoint_apply()
+
+    def _on_short_unapply(self, *args) -> None:
+        self.answer_entry.remove_css_class("short")
+        self.submit_button.remove_css_class("short")
+        self.status_label.remove_css_class("short")
+        self.bonus_label.remove_css_class("short")
+        self._on_breakpoint_unapply()
+
+    def _on_breakpoint_apply(self) -> None:
         self.expression_label.add_css_class("compact")
         self.results_value_correct.add_css_class("compact")
         self.results_value_wrong.add_css_class("compact")
@@ -181,13 +203,14 @@ class NumoWindow(Adw.ApplicationWindow, ErrorMixin):
         self.results_value_time.add_css_class("compact")
         self.results_big_icon.add_css_class("compact")
 
-    def _on_compact_unapply(self, *args) -> None:
+    def _on_breakpoint_unapply(self) -> None:
         self.expression_label.remove_css_class("compact")
         self.results_value_correct.remove_css_class("compact")
         self.results_value_wrong.remove_css_class("compact")
         self.results_value_accuracy.remove_css_class("compact")
         self.results_value_time.remove_css_class("compact")
         self.results_big_icon.remove_css_class("compact")
+
 
     def _on_key_pressed(self, controller, keyval, keycode, state) -> bool:
         page = self.nav_view.get_visible_page()

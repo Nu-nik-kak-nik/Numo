@@ -34,6 +34,11 @@ entry.answer-entry {
   transition: background-color 150ms ease;
 }
 
+entry.answer-entry.short {
+  padding: 4px 8px;
+  font-size: 1.2em;
+}
+
 entry.answer-entry:focus,
 entry.answer-entry:focus-visible,
 entry.answer-entry:focus-within {
@@ -49,6 +54,11 @@ button.submit-icon {
   min-height: 44px;
   min-width: 44px;
   padding: 0px 36px;
+}
+
+.submit-icon.short {
+  -gtk-icon-size: 1em;
+  padding: 0px 12px;
 }
 
 .numo-result {
@@ -102,4 +112,12 @@ button.toggle.error-toggle:checked {
 
 list.boxed-list-separate row {
   margin-bottom: 8px;
+}
+
+.status-label.short {
+    font-size: 1.2em;
+}
+
+.bonus-label.short {
+    font-size: 1.2em;
 }

@@ -162,11 +162,11 @@
         <ul>
           <li>
             Added a new feature: recording task details during a game session
-            and viewing them in a separate window after the session ends.
+            and view them in a dialog after the session ends.
             Recording can be enabled or disabled in the settings.
           </li>
           <li>
-            Added a dialog box with full information about any recent match
+            Added a dialog with full information about any recent match
             or best result: mode, difficulty, score, accuracy, time, and
             mode-specific settings.
           </li>
